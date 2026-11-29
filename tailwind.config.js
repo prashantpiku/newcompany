@@ -9,37 +9,28 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        slate: {
-          950: '#0B0F19',
-          900: '#0F172A',
-          800: '#1E293B',
-          700: '#334155',
-          600: '#475569',
-          500: '#64748B',
-          400: '#94A3B8',
-          300: '#CBD5E1',
-          200: '#E2E8F0',
-          100: '#F1F5F9',
-          50: '#F8FAFC',
-        },
-        fog: {
-          50: '#FAFBFD',
-          100: '#F3F5F9',
-          200: '#E8ECF2',
-          300: '#D9E0EB',
-          400: '#94A3B8',
-          500: '#64748B',
-        },
-        safety: {
-          orange: '#FF5A1F',
-          dark: '#E04810',
-          light: '#FFF2EB',
-          muted: 'rgba(255, 90, 31, 0.12)',
+        sovereign: {
+          950: '#020704', /* Absolute Deepest Forest Obsidian */
+          900: '#050E09', /* Primary Background */
+          850: '#08140E', /* Elevated Surface */
+          800: '#0E1F16', /* Card Surface */
+          750: '#142A1E', /* Card Surface Hover */
+          700: '#1C3829', /* Border Default */
+          600: '#28523C', /* Border Highlight */
+          emerald: '#10B981', /* Living Royal Emerald */
+          mint: '#34D399', /* Vibrant Signal Emerald */
+          gold: '#C5A059', /* Sovereign Burnished Gold */
+          goldLight: '#E6CA85', /* Illuminated Gold */
+          goldDark: '#9A7732', /* Antique Bronze */
+          fog: '#E2E8F0', /* Slate fog text */
+          muted: '#8CA395', /* Muted sage-slate */
         },
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        royal: ['"Cinzel"', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
     },
   },

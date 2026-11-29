@@ -1,17 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  Calculator, 
-  Check, 
-  X, 
-  HelpCircle, 
-  TrendingDown, 
-  Users, 
-  Clock, 
-  ShieldCheck,
-  ArrowRight
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface LendVsHireCalculatorProps {
   onOpenModal: () => void;
@@ -21,20 +11,18 @@ export default function LendVsHireCalculator({ onOpenModal }: LendVsHireCalculat
   const [engineersCount, setEngineersCount] = useState(3);
   const [tier, setTier] = useState<'l2' | 'l3'>('l2');
 
-  // Realistic enterprise cost comparison model
-  const inHouseBaseMonthly = tier === 'l2' ? 120000 : 220000; // in INR
+  // Realistic enterprise cost comparison model in INR
+  const inHouseBaseMonthly = tier === 'l2' ? 120000 : 220000;
   const inHouseRecruitmentOneTime = tier === 'l2' ? 180000 : 350000;
   const inHouseTrainingPerYear = tier === 'l2' ? 100000 : 200000;
-  const inHouseBenefitsMonthly = inHouseBaseMonthly * 0.28; // PF, medical, seat, workstation
+  const inHouseBenefitsMonthly = inHouseBaseMonthly * 0.28;
 
-  // Annual in-house total for N engineers
   const annualInHouseTotal = (
     (inHouseBaseMonthly + inHouseBenefitsMonthly) * 12 * engineersCount +
     inHouseRecruitmentOneTime * engineersCount +
     inHouseTrainingPerYear * engineersCount
   );
 
-  // RYMA Lend model (turnkey predictable monthly retainer, zero overhead)
   const rymaMonthlyPerEngineer = tier === 'l2' ? 78000 : 135000;
   const annualRymaTotal = rymaMonthlyPerEngineer * 12 * engineersCount;
 
@@ -47,59 +35,54 @@ export default function LendVsHireCalculator({ onOpenModal }: LendVsHireCalculat
 
   const comparisonRows = [
     {
-      factor: 'Deployment Speed',
-      hire: '60–90 days (sourcing, interview rounds, notice periods)',
+      factor: 'Deployment Velocity',
+      hire: '60–90 days (interview cycles, background checks, notice periods)',
       lend: '24–72 hours (pre-vetted, certified engineers on stand-by)'
     },
     {
-      factor: 'Turnover & Attrition Risk',
-      hire: 'Enterprise absorbs 100% loss of knowledge & replacement cycle',
-      lend: 'Zero attrition impact; RYMA provides immediate qualified shadow replacement'
+      factor: 'Turnover & Attrition',
+      hire: 'Enterprise absorbs 100% loss of tribal knowledge & repeat fees',
+      lend: 'Zero attrition impact; immediate qualified shadow replacement'
     },
     {
-      factor: 'OEM Certifications & Training',
-      hire: 'Paid by enterprise (PCNSE, CCIE exams, annual lab subscriptions)',
-      lend: 'Continuous OEM training and vendor certs maintained by RYMA'
+      factor: 'OEM Training & Labs',
+      hire: 'Enterprise-funded (PCNSE, CCIE vouchers, annual lab fees)',
+      lend: 'Continuous OEM certification maintained by RYMA Academy'
     },
     {
       factor: 'Shift & 24×7 Coverage',
-      hire: 'Requires min 5–8 FTEs to manage continuous rotation and leaves',
-      lend: 'Shared or dedicated 24×7 NOC/SOC coverage with backed SLAs'
-    },
-    {
-      factor: 'Tool Familiarity & Multi-Vendor',
-      hire: 'Often single-vendor experienced; lacks breadth',
-      lend: 'Cross-functional engineering pods (SASE + Firewalls + EDR + SIEM)'
+      hire: 'Requires min 5–8 FTEs to manage leaves & weekend rotation',
+      lend: 'Sovereign 24×7 NOC/SOC coverage with contractually backed SLAs'
     }
   ];
 
   return (
-    <section id="calculator" className="py-24 border-b border-[var(--border-color)] bg-[var(--bg-secondary)]">
+    <section id="calculator" className="py-24 border-b border-[#183325] bg-[#050E09]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-safety text-xs font-semibold uppercase tracking-wider mb-4">
-            Economic Efficiency & Co-Sourcing
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-emerald text-[11px] font-mono uppercase tracking-wider mb-4 font-semibold">
+            Capital Efficiency & Co-Sourcing
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#F4F7F5] tracking-tight">
             Why Hire When You Can Lend?
           </h2>
-          <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-            Hiring full-time cybersecurity engineers involves skyrocketing payrolls, high recruitment commissions, 
-            rapid turnover, and expensive training. RYMA co-sourcing gives you instant access to enterprise talent at a fraction of the cost.
+          <p className="mt-3 text-base text-[#8CA395] font-light">
+            Building internal cybersecurity teams incurs steep recruitment commissions, continuous training costs, 
+            and painful attrition. RYMA co-sourcing gives you instant access to enterprise master architects at a predictable monthly retainer.
           </p>
         </div>
 
-        {/* Interactive Calculator & Comparison */}
+        {/* Interactive Calculator */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* Controls & Financial ROI card */}
-          <div className="lg:col-span-6 enterprise-card rounded-2xl p-8 space-y-8">
+          {/* Controls */}
+          <div className="lg:col-span-6 royal-card rounded-2xl p-8 space-y-8">
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="text-sm font-bold text-slate-900 dark:text-white">Required Engineering Pod Size:</span>
-                <span className="font-mono text-xl font-bold text-[#FF5A1F]">{engineersCount} Specialists</span>
+                <span className="text-xs font-mono font-bold text-[#F4F7F5]">Required Pod Size:</span>
+                <span className="font-mono text-xl font-bold text-[#E6CA85]">{engineersCount} Specialists</span>
               </div>
               <input
                 type="range"
@@ -107,64 +90,63 @@ export default function LendVsHireCalculator({ onOpenModal }: LendVsHireCalculat
                 max="10"
                 value={engineersCount}
                 onChange={(e) => setEngineersCount(parseInt(e.target.value))}
-                className="w-full accent-[#FF5A1F] h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
+                className="w-full accent-[#C5A059] h-2 bg-[#08140E] border border-[#183325] rounded-lg cursor-pointer"
               />
-              <div className="flex justify-between text-[11px] text-slate-500 font-mono mt-1">
+              <div className="flex justify-between text-[11px] text-[#8CA395] font-mono mt-2">
                 <span>1 Specialist</span>
                 <span>5 Specialists</span>
                 <span>10 Specialists</span>
               </div>
             </div>
 
-            {/* Seniority Tier Selection */}
+            {/* Seniority Tier */}
             <div>
-              <span className="text-sm font-bold text-slate-900 dark:text-white block mb-3">Seniority & Focus:</span>
+              <span className="text-xs font-mono font-bold text-[#F4F7F5] block mb-3">Seniority Tier:</span>
               <div className="grid grid-cols-2 gap-3">
                 <button
                   onClick={() => setTier('l2')}
-                  className={`p-3 rounded-lg border text-left transition-all ${
+                  className={`p-3.5 rounded-lg border text-left transition-all ${
                     tier === 'l2'
-                      ? 'border-[#FF5A1F] bg-[#FF5A1F]/5 text-slate-900 dark:text-white'
-                      : 'border-[var(--border-color)] bg-[var(--bg-primary)] text-slate-600 dark:text-slate-300'
+                      ? 'border-[#C5A059] bg-[#0E1F16] text-[#F4F7F5]'
+                      : 'border-[#183325] bg-[#08140E] text-[#8CA395]'
                   }`}
                 >
-                  <div className="text-xs font-bold">L2 Operations Engineer</div>
-                  <div className="text-[11px] text-slate-500">Day-2 policies, troubleshooting & monitoring</div>
+                  <div className="text-xs font-mono font-bold">L2 Operations Specialist</div>
+                  <div className="text-[11px] text-[#8CA395] mt-1">Day-2 policies, troubleshooting & monitoring</div>
                 </button>
                 <button
                   onClick={() => setTier('l3')}
-                  className={`p-3 rounded-lg border text-left transition-all ${
+                  className={`p-3.5 rounded-lg border text-left transition-all ${
                     tier === 'l3'
-                      ? 'border-[#FF5A1F] bg-[#FF5A1F]/5 text-slate-900 dark:text-white'
-                      : 'border-[var(--border-color)] bg-[var(--bg-primary)] text-slate-600 dark:text-slate-300'
+                      ? 'border-[#C5A059] bg-[#0E1F16] text-[#F4F7F5]'
+                      : 'border-[#183325] bg-[#08140E] text-[#8CA395]'
                   }`}
                 >
-                  <div className="text-xs font-bold">L3 Lead / Architect</div>
-                  <div className="text-[11px] text-slate-500">Turnkey rollouts, complex escalations, GRC</div>
+                  <div className="text-xs font-mono font-bold">L3 Lead / Master Architect</div>
+                  <div className="text-[11px] text-[#8CA395] mt-1">Turnkey rollouts, complex escalations, GRC</div>
                 </button>
               </div>
             </div>
 
-            {/* Results breakdown */}
-            <div className="p-6 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-[var(--border-color)] space-y-4">
-              <div className="flex justify-between items-center text-xs pb-3 border-b border-[var(--border-color)]">
-                <span className="text-slate-600 dark:text-slate-400">Traditional In-House FTE Annual Cost:</span>
-                <span className="font-mono font-bold text-slate-900 dark:text-white">{formatCurrency(annualInHouseTotal)}/yr</span>
+            {/* Financial Results */}
+            <div className="p-6 rounded-xl bg-[#08140E] border border-[#183325] space-y-4">
+              <div className="flex justify-between items-center text-xs pb-3 border-b border-[#183325]">
+                <span className="text-[#8CA395]">In-House FTE Annual Cost:</span>
+                <span className="font-mono font-bold text-[#F4F7F5]">{formatCurrency(annualInHouseTotal)}/yr</span>
               </div>
-              <div className="flex justify-between items-center text-xs pb-3 border-b border-[var(--border-color)]">
-                <span className="text-slate-600 dark:text-slate-400">RYMA Specialist Lending Annual Cost:</span>
-                <span className="font-mono font-bold text-[#FF5A1F]">{formatCurrency(annualRymaTotal)}/yr</span>
+              <div className="flex justify-between items-center text-xs pb-3 border-b border-[#183325]">
+                <span className="text-[#8CA395]">RYMA Specialist Retainer:</span>
+                <span className="font-mono font-bold text-[#E6CA85]">{formatCurrency(annualRymaTotal)}/yr</span>
               </div>
 
-              {/* Annual Savings Headline */}
               <div className="pt-2 flex items-center justify-between">
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500">Estimated Annual OpEx Savings</div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
+                  <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8CA395]">Estimated Annual OpEx Savings</div>
+                  <div className="text-3xl font-serif font-extrabold text-[#34D399]">
                     {formatCurrency(annualSavings)}
                   </div>
                 </div>
-                <div className="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-mono text-sm font-bold border border-emerald-300 dark:border-emerald-700">
+                <div className="px-3.5 py-1.5 rounded-full badge-emerald font-mono text-xs font-bold">
                   Save {savingsPercent}%
                 </div>
               </div>
@@ -172,36 +154,35 @@ export default function LendVsHireCalculator({ onOpenModal }: LendVsHireCalculat
 
             <button
               onClick={onOpenModal}
-              className="w-full py-3.5 rounded-lg text-sm font-bold bg-[#FF5A1F] text-white hover:bg-[#E04810] transition-colors flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-[#C5A059] via-[#E6CA85] to-[#C5A059] text-[#040A07] hover:brightness-110 transition-all flex items-center justify-center gap-2"
             >
-              Request Custom Talent Pod Proposal
-              <ArrowRight className="w-4 h-4" />
+              <span>Request Custom Pod Proposal</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
           {/* Qualitative Comparison Table */}
-          <div className="lg:col-span-6 space-y-4">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-              Operational Realities: Full-Time Hiring vs. RYMA Co-Sourcing
+          <div className="lg:col-span-6 space-y-3">
+            <h3 className="text-base font-serif font-bold text-[#F4F7F5] mb-2">
+              Operational Realities: In-House FTE vs. RYMA Co-Sourcing
             </h3>
             
             <div className="space-y-3">
               {comparisonRows.map((row, idx) => (
                 <div 
                   key={idx}
-                  className="enterprise-card rounded-xl p-5"
+                  className="royal-card rounded-xl p-5"
                 >
-                  <div className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-2 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]"></span>
+                  <div className="text-xs font-mono font-bold text-[#E6CA85] uppercase tracking-wider mb-2">
                     {row.factor}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div className="p-2.5 rounded bg-red-50/60 dark:bg-red-950/20 border border-red-200/50 dark:border-red-900/30 text-slate-700 dark:text-slate-300">
-                      <span className="font-semibold text-red-600 dark:text-red-400 block mb-1">In-House FTE:</span>
+                    <div className="p-3 rounded bg-[#08140E] border border-[#183325] text-[#8CA395]">
+                      <span className="font-mono font-semibold text-rose-400 block mb-1">In-House FTE:</span>
                       {row.hire}
                     </div>
-                    <div className="p-2.5 rounded bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/50 dark:border-emerald-900/30 text-slate-700 dark:text-slate-300">
-                      <span className="font-semibold text-emerald-600 dark:text-emerald-400 block mb-1">RYMA Lending:</span>
+                    <div className="p-3 rounded bg-[#08140E] border border-[#183325] text-[#E2E8F0]">
+                      <span className="font-mono font-semibold text-[#34D399] block mb-1">RYMA Lending:</span>
                       {row.lend}
                     </div>
                   </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, Send, Shield, CheckCircle, Clock } from 'lucide-react';
+import { X, Send, Shield, CheckCircle } from 'lucide-react';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -15,8 +15,8 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     workEmail: '',
     company: '',
     phone: '',
-    serviceArea: 'Resource Lending (Co-Sourcing)',
-    oemFocus: 'SASE (Netskope / Zscaler / Prisma)',
+    serviceArea: 'Resource Lending (Co-Sourcing Specialists)',
+    oemFocus: 'SASE (Netskope / Zscaler / Prisma Access)',
     timeline: 'Immediate (Within 7 Days)',
     message: ''
   });
@@ -34,13 +34,13 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in">
-      <div className="relative w-full max-w-2xl enterprise-card rounded-2xl p-6 sm:p-8 shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#020704]/80 backdrop-blur-md animate-in fade-in">
+      <div className="relative w-full max-w-2xl royal-card rounded-2xl p-6 sm:p-8 shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
         
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors"
+          className="absolute top-5 right-5 p-2 rounded-lg text-[#8CA395] hover:text-[#F4F7F5] transition-colors"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
@@ -48,21 +48,21 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
         {submitted ? (
           <div className="py-12 text-center space-y-4">
-            <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400 flex items-center justify-center mx-auto border border-emerald-300 dark:border-emerald-700">
+            <div className="w-16 h-16 rounded-full bg-[#08140E] text-[#10B981] flex items-center justify-center mx-auto border border-[#10B981]/40">
               <CheckCircle className="w-8 h-8" />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+            <h3 className="text-2xl font-serif font-bold text-[#F4F7F5]">
               Consultation Request Received
             </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-300 max-w-md mx-auto leading-relaxed">
-              Thank you, <strong className="text-slate-900 dark:text-white">{formData.fullName}</strong>. A Principal Security Architect from RYMA will review your requirements and reach out within 2 business hours.
+            <p className="text-sm text-[#8CA395] max-w-md mx-auto leading-relaxed">
+              Thank you, <strong className="text-[#F4F7F5]">{formData.fullName}</strong>. A Principal Security Architect from RYMA will review your requirements and reach out within 2 business hours.
             </p>
-            <div className="pt-4">
+            <div className="pt-4 font-mono">
               <button
                 onClick={handleReset}
-                className="px-6 py-2.5 rounded-lg text-xs font-bold bg-[#FF5A1F] text-white hover:bg-[#E04810] transition-colors"
+                className="px-6 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#C5A059] to-[#E6CA85] text-[#040A07] hover:brightness-110 transition-colors"
               >
-                Close & Return to Site
+                Close & Return
               </button>
             </div>
           </div>
@@ -70,23 +70,23 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
           <div>
             {/* Modal Header */}
             <div className="mb-6">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded badge-safety text-[11px] font-semibold uppercase tracking-wider mb-2">
-                <Shield className="w-3.5 h-3.5 text-[#FF5A1F]" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded badge-emerald text-[10px] font-mono uppercase tracking-wider mb-2 font-semibold">
+                <Shield className="w-3.5 h-3.5 text-[#10B981]" />
                 Direct Architect Consultation
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
-                Engage RYMA Enterprise Services
+              <h3 className="text-2xl font-serif font-bold text-[#F4F7F5] tracking-tight">
+                Engage RYMA Sovereign Services
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-xs text-[#8CA395] mt-1">
                 Share your infrastructure priorities, OEM toolset, or engineering resource requirements.
               </p>
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-mono font-semibold text-[#8CA395] mb-1">
                     Full Name *
                   </label>
                   <input
@@ -95,12 +95,12 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     placeholder="e.g. Vikram Sharma"
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5A1F]"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-[#183325] bg-[#08140E] text-[#F4F7F5] focus:outline-none focus:border-[#C5A059]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-mono font-semibold text-[#8CA395] mb-1">
                     Corporate Email *
                   </label>
                   <input
@@ -109,14 +109,14 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     value={formData.workEmail}
                     onChange={(e) => setFormData({ ...formData, workEmail: e.target.value })}
                     placeholder="vikram@enterprise.com"
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5A1F]"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-[#183325] bg-[#08140E] text-[#F4F7F5] focus:outline-none focus:border-[#C5A059]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-mono font-semibold text-[#8CA395] mb-1">
                     Company / Organization *
                   </label>
                   <input
@@ -125,12 +125,12 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="Acme Financial"
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5A1F]"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-[#183325] bg-[#08140E] text-[#F4F7F5] focus:outline-none focus:border-[#C5A059]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-mono font-semibold text-[#8CA395] mb-1">
                     Contact Phone
                   </label>
                   <input
@@ -138,20 +138,20 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+91 98765 43210"
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5A1F]"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-[#183325] bg-[#08140E] text-[#F4F7F5] focus:outline-none focus:border-[#C5A059]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-mono font-semibold text-[#8CA395] mb-1">
                     Engagement Model
                   </label>
                   <select
                     value={formData.serviceArea}
                     onChange={(e) => setFormData({ ...formData, serviceArea: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5A1F]"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-[#183325] bg-[#08140E] text-[#F4F7F5] focus:outline-none focus:border-[#C5A059]"
                   >
                     <option>Resource Lending (Co-Sourcing Specialists)</option>
                     <option>Turnkey OEM Implementation & Migration</option>
@@ -163,13 +163,13 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block font-mono font-semibold text-[#8CA395] mb-1">
                     Primary OEM / Stack Focus
                   </label>
                   <select
                     value={formData.oemFocus}
                     onChange={(e) => setFormData({ ...formData, oemFocus: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5A1F]"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-[#183325] bg-[#08140E] text-[#F4F7F5] focus:outline-none focus:border-[#C5A059]"
                   >
                     <option>SASE (Netskope / Zscaler / Prisma Access)</option>
                     <option>Firewalls (Palo Alto / Fortinet / Check Point)</option>
@@ -183,28 +183,28 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Scope Brief or Specific Challenges
+                <label className="block font-mono font-semibold text-[#8CA395] mb-1">
+                  Scope Brief or Specific Outage
                 </label>
                 <textarea
                   rows={3}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Outline the number of resources, ongoing outage, or upcoming migration schedule..."
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5A1F]"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-[#183325] bg-[#08140E] text-[#F4F7F5] focus:outline-none focus:border-[#C5A059]"
                 ></textarea>
               </div>
 
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-lg text-xs font-bold bg-[#FF5A1F] text-white hover:bg-[#E04810] transition-colors flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full py-3 rounded-lg font-mono text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#C5A059] via-[#E6CA85] to-[#C5A059] text-[#040A07] hover:brightness-110 transition-all flex items-center justify-center gap-2 shadow-lg"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Submit Engagement Request</span>
                 </button>
-                <p className="text-[11px] text-slate-400 text-center mt-2">
-                  NDA-protected inquiry. We never share enterprise contact data.
+                <p className="text-[10px] font-mono text-[#8CA395] text-center mt-2">
+                  Confidential Inquiry. Governed by enterprise mutual NDA.
                 </p>
               </div>
             </form>

@@ -1,153 +1,135 @@
 'use client';
 
 import React from 'react';
-import { Shield, ArrowRight, CheckCircle2, Server, Award, Cpu } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Shield, Lock, Award } from 'lucide-react';
 
 interface HeroProps {
   onOpenModal: () => void;
 }
 
 export default function Hero({ onOpenModal }: HeroProps) {
-  const stats = [
-    { value: '35+', label: 'Enterprise OEMs Supported' },
-    { value: '24/7/365', label: 'L1–L3 Global NOC & SOC' },
-    { value: '60%+', label: 'Lower OpEx vs Full-Time Hire' },
-    { value: 'Zero', label: 'Downtime Transition SLA' },
+  const institutionalMetrics = [
+    { value: '35+', label: 'Enterprise OEMs Operated' },
+    { value: '24/7/365', label: 'Sovereign L1–L3 Global SOC' },
+    { value: '62%', label: 'Average OpEx Reduction' },
+    { value: '< 15m', label: 'Guaranteed P1 Triage SLA' },
   ];
 
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 border-b border-[var(--border-color)] overflow-hidden">
-      {/* Background architectural grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] dark:bg-[radial-gradient(#1E293B_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
-
+    <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 border-b border-[#183325] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
-          {/* Main Headline & Positioning */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full badge-safety text-xs font-semibold tracking-wide uppercase">
-              <span className="w-2 h-2 rounded-full bg-[#FF5A1F] animate-pulse"></span>
-              Enterprise Cybersecurity & Infrastructure Operations
+          {/* Main Narrative */}
+          <div className="lg:col-span-7 space-y-7">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full badge-emerald text-[11px] font-mono uppercase tracking-widest font-semibold">
+              <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+              Sovereign Cyber Infrastructure & Co-Sourcing
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.12]">
-              Architecting, Deploying & Operating <br className="hidden sm:inline" />
-              <span className="text-[#FF5A1F]">Mission-Critical</span> Cyber Defense.
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-[#F4F7F5] tracking-tight leading-[1.12]">
+              The Sovereign Standard for <br className="hidden sm:inline" />
+              <span className="gold-leaf-text italic font-serif">Mission-Critical</span> Cyber Defense.
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-              RYMA delivers turnkey security architecture, regulatory compliance, multi-vendor OEM deployments, 
-              and 24×7 managed SOC & NOC operations. Eliminate engineering hiring bottlenecks by 
-              <strong className="text-slate-900 dark:text-white font-semibold"> co-sourcing certified OEM specialists on demand</strong>.
+            <p className="text-base sm:text-lg text-[#8CA395] leading-relaxed max-w-2xl font-light">
+              RYMA engineers turnkey cloud perimeters, strict statutory compliance, and continuous 24×7 
+              NOC/SOC operations for enterprises demanding zero operational compromise. Eliminate hiring cycles 
+              by <strong className="text-[#F4F7F5] font-medium">co-sourcing certified OEM master architects on demand</strong>.
             </p>
 
             {/* CTAs */}
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 font-mono">
               <button
                 onClick={onOpenModal}
-                className="px-6 py-3.5 rounded-lg text-sm font-bold bg-[#FF5A1F] text-white hover:bg-[#E04810] transition-colors shadow-sm flex items-center justify-center gap-2.5"
+                className="px-7 py-3.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#C5A059] via-[#E6CA85] to-[#C5A059] text-[#040A07] hover:brightness-110 transition-all shadow-xl flex items-center justify-center gap-2.5"
               >
-                Request Specialist Co-Sourcing
-                <ArrowRight className="w-4 h-4" />
+                <span>Request Specialist Co-Sourcing</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
 
               <a
-                href="#services"
-                className="px-6 py-3.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600 transition-colors flex items-center justify-center gap-2"
+                href="#technologies"
+                className="px-6 py-3.5 rounded-lg text-xs font-semibold uppercase tracking-wider border border-[#183325] bg-[#08140E] text-[#F4F7F5] hover:border-[#C5A059]/50 transition-colors text-center"
               >
-                Explore Services & Stack
+                Explore 35+ OEMs
               </a>
             </div>
 
-            {/* Credibility highlights */}
-            <div className="pt-4 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-slate-500 dark:text-slate-400">
+            {/* Trust markers */}
+            <div className="pt-4 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-[#8CA395] font-mono">
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#FF5A1F]" />
-                <span>OEM Certified (PCNSE, CCIE, CISSP)</span>
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" />
+                <span>PCNSE, CCIE, CISSP Certified</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#FF5A1F]" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" />
                 <span>ISO 27001 & SOC 2 Aligned</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#FF5A1F]" />
-                <span>SLA-Backed L1–L3 Escalation</span>
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#C5A059]" />
+                <span>Zero-Downtime Transition SLA</span>
               </div>
             </div>
           </div>
 
-          {/* Right Architecture Blueprint Card */}
+          {/* Right Architectural Card */}
           <div className="lg:col-span-5">
-            <div className="enterprise-card rounded-2xl p-6 sm:p-8 space-y-6 relative overflow-hidden shadow-sm">
-              <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
+            <div className="royal-card royal-card-highlight rounded-2xl p-7 space-y-5">
+              <div className="flex items-center justify-between border-b border-[#183325] pb-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-[#FF5A1F]">
+                  <div className="p-2.5 rounded-lg bg-[#08140E] border border-[#183325] text-[#C5A059]">
                     <Shield className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">Unified Cyber Operations</h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Advisory • Implementation • NOC/SOC</p>
+                    <h3 className="text-sm font-royal font-bold text-[#F4F7F5] tracking-wider">
+                      UNIFIED SECURITY FABRIC
+                    </h3>
+                    <p className="text-xs text-[#8CA395]">Advisory • Implementation • NOC/SOC</p>
                   </div>
                 </div>
-                <span className="badge-slate text-[11px] font-mono px-2 py-0.5 rounded">ACTIVE SLA</span>
-              </div>
-
-              {/* Stack preview cards */}
-              <div className="space-y-3 font-mono text-xs">
-                <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-[var(--border-color)] flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-2 h-2 rounded-full bg-[#FF5A1F]"></span>
-                    <span className="font-sans font-medium text-slate-800 dark:text-slate-200">SASE & Zero Trust Perimeter</span>
-                  </div>
-                  <span className="text-slate-500">Netskope • Zscaler • Prisma</span>
-                </div>
-
-                <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-[var(--border-color)] flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <span className="font-sans font-medium text-slate-800 dark:text-slate-200">Next-Gen Firewalls & SD-WAN</span>
-                  </div>
-                  <span className="text-slate-500">Palo Alto • Fortinet • Check Point</span>
-                </div>
-
-                <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-[var(--border-color)] flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-                    <span className="font-sans font-medium text-slate-800 dark:text-slate-200">Endpoint XDR & MDM</span>
-                  </div>
-                  <span className="text-slate-500">CrowdStrike • ScaleFusion • 42Gears</span>
-                </div>
-
-                <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-[var(--border-color)] flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span className="w-2 h-2 rounded-full bg-purple-500"></span>
-                    <span className="font-sans font-medium text-slate-800 dark:text-slate-200">Enterprise SIEM & SOC Triage</span>
-                  </div>
-                  <span className="text-slate-500">Sentinel • Splunk • QRadar</span>
-                </div>
-              </div>
-
-              {/* Bottom Note */}
-              <div className="pt-2 border-t border-[var(--border-color)] flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
-                <span className="flex items-center gap-1.5 font-medium">
-                  <Award className="w-4 h-4 text-[#FF5A1F]" />
-                  Dedicated or Shared Pods
+                <span className="badge-gold text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase">
+                  ACTIVE SLA
                 </span>
-                <span className="font-semibold text-[#FF5A1F]">Turnkey Deployment &gt;</span>
+              </div>
+
+              {/* Stack items */}
+              <div className="space-y-3 font-mono text-xs">
+                <div className="p-3.5 rounded-lg bg-[#08140E] border border-[#183325] flex items-center justify-between">
+                  <span className="font-sans font-medium text-[#F4F7F5]">SASE & Zero Trust Perimeter</span>
+                  <span className="text-[#8CA395] text-[11px]">Netskope • Zscaler • Prisma</span>
+                </div>
+                <div className="p-3.5 rounded-lg bg-[#08140E] border border-[#183325] flex items-center justify-between">
+                  <span className="font-sans font-medium text-[#F4F7F5]">Next-Gen Firewalls & SD-WAN</span>
+                  <span className="text-[#8CA395] text-[11px]">Palo Alto • Fortinet • Check Point</span>
+                </div>
+                <div className="p-3.5 rounded-lg bg-[#08140E] border border-[#183325] flex items-center justify-between">
+                  <span className="font-sans font-medium text-[#F4F7F5]">Endpoint XDR & MDM Fleet</span>
+                  <span className="text-[#8CA395] text-[11px]">CrowdStrike • Scalefusion • 42Gears</span>
+                </div>
+                <div className="p-3.5 rounded-lg bg-[#08140E] border border-[#183325] flex items-center justify-between">
+                  <span className="font-sans font-medium text-[#F4F7F5]">Enterprise SIEM & SOC Triage</span>
+                  <span className="text-[#8CA395] text-[11px]">Sentinel • Splunk • QRadar</span>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-[#183325] flex items-center justify-between text-xs text-[#8CA395]">
+                <span className="font-mono">Dedicated Pods</span>
+                <span className="font-semibold text-[#E6CA85] font-mono">Turnkey Deployment &gt;</span>
               </div>
             </div>
           </div>
 
         </div>
 
-        {/* Bottom Key Metric Strip */}
-        <div className="mt-16 pt-10 border-t border-[var(--border-color)] grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {stats.map((stat, idx) => (
+        {/* Bottom Institutional Metrics */}
+        <div className="mt-16 pt-10 border-t border-[#183325] grid grid-cols-2 lg:grid-cols-4 gap-6">
+          {institutionalMetrics.map((stat, idx) => (
             <div key={idx} className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-mono tracking-tight">
+              <div className="text-3xl font-extrabold text-[#F4F7F5] font-mono tracking-tight">
                 {stat.value}
               </div>
-              <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+              <div className="text-xs text-[#8CA395] font-medium">
                 {stat.label}
               </div>
             </div>

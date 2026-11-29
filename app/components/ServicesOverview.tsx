@@ -2,12 +2,12 @@
 
 import React from 'react';
 import { 
-  ShieldCheck, 
   Settings2, 
   Headphones, 
-  Network, 
-  FileCheck2, 
   TerminalSquare, 
+  Network, 
+  ShieldCheck, 
+  FileCheck2, 
   ArrowRight,
   CheckCircle2
 } from 'lucide-react';
@@ -93,20 +93,20 @@ export default function ServicesOverview({ onOpenModal }: ServicesOverviewProps)
   ];
 
   return (
-    <section id="services" className="py-24 border-b border-[var(--border-color)] bg-[var(--bg-secondary)]">
+    <section id="services" className="py-24 border-b border-[#183325] bg-[#050E09]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-safety text-xs font-semibold uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-emerald text-[11px] font-mono uppercase tracking-wider mb-4 font-semibold">
             Service Capabilities
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            End-to-End Cyber Infrastructure Lifecycle Management
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#F4F7F5] tracking-tight">
+            End-to-End Cyber Infrastructure Lifecycle
           </h2>
-          <p className="mt-4 text-base text-slate-600 dark:text-slate-300">
+          <p className="mt-4 text-base text-[#8CA395] font-light">
             From architecture validation to post-implementation operations and round-the-clock SOC monitoring, 
-            RYMA provides structured delivery models tailored to your security posture.
+            RYMA provides structured delivery models tailored to your sovereign security posture.
           </p>
         </div>
 
@@ -117,42 +117,42 @@ export default function ServicesOverview({ onOpenModal }: ServicesOverviewProps)
             return (
               <div 
                 key={index}
-                className="enterprise-card rounded-xl p-8 flex flex-col justify-between"
+                className="royal-card rounded-xl p-8 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-800 text-[#FF5A1F] border border-slate-200 dark:border-slate-700">
-                      <Icon className="w-6 h-6" />
+                    <div className="p-3 rounded-lg bg-[#08140E] text-[#C5A059] border border-[#183325]">
+                      <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#8CA395] font-semibold">
                       {service.category}
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
+                  <h3 className="text-xl font-serif font-bold text-[#F4F7F5] mb-3">
                     {service.title}
                   </h3>
 
-                  <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+                  <p className="text-xs text-[#8CA395] mb-6 leading-relaxed">
                     {service.description}
                   </p>
 
-                  <div className="border-t border-[var(--border-color)] pt-5 space-y-2.5">
+                  <div className="border-t border-[#183325] pt-5 space-y-2.5">
                     {service.deliverables.map((item, dIdx) => (
-                      <div key={dIdx} className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#FF5A1F] shrink-0 mt-0.5" />
+                      <div key={dIdx} className="flex items-start gap-2.5 text-xs text-[#E2E8F0]">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-[var(--border-color)]">
+                <div className="pt-6 mt-6 border-t border-[#183325]">
                   <button
                     onClick={onOpenModal}
-                    className="text-xs font-bold text-[#FF5A1F] hover:text-[#E04810] flex items-center gap-1.5 transition-colors group"
+                    className="text-xs font-mono font-bold uppercase tracking-wider text-[#E6CA85] hover:text-white flex items-center gap-1.5 transition-colors group"
                   >
-                    <span>Engage for this capability</span>
+                    <span>Engage this capability</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </button>
                 </div>

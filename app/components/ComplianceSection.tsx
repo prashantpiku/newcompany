@@ -69,27 +69,27 @@ export default function ComplianceSection({ onOpenModal }: ComplianceSectionProp
   ];
 
   return (
-    <section id="compliance" className="py-24 border-b border-[var(--border-color)] bg-[var(--bg-secondary)]">
+    <section id="compliance" className="py-24 border-b border-[#183325] bg-[#050E09]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-safety text-xs font-semibold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-emerald text-[11px] font-mono uppercase tracking-wider mb-4 font-semibold">
               Governance, Risk & Compliance (GRC)
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#F4F7F5] tracking-tight">
               Regulatory Compliance & Audit Readiness
             </h2>
-            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-              Cybersecurity is inseparable from governance. RYMA translates complex statutory mandates and 
+            <p className="mt-3 text-base text-[#8CA395] font-light">
+              Cybersecurity is inseparable from sovereign governance. RYMA translates complex statutory mandates and 
               international frameworks into actionable, audit-proof technical architectures.
             </p>
           </div>
 
           <button
             onClick={onOpenModal}
-            className="self-start md:self-auto px-5 py-2.5 rounded-lg text-xs font-bold bg-[#FF5A1F] text-white hover:bg-[#E04810] transition-colors shrink-0"
+            className="self-start md:self-auto px-5 py-2.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-[#C5A059] to-[#E6CA85] text-[#040A07] hover:brightness-110 transition-colors shrink-0"
           >
             Schedule Compliance Gap Assessment
           </button>
@@ -102,43 +102,43 @@ export default function ComplianceSection({ onOpenModal }: ComplianceSectionProp
             return (
               <div
                 key={idx}
-                className="enterprise-card rounded-xl p-7 flex flex-col justify-between"
+                className="royal-card rounded-xl p-7 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-800 text-[#FF5A1F]">
+                    <div className="p-3 rounded-lg bg-[#08140E] text-[#C5A059] border border-[#183325]">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#08140E] text-[#8CA395] border border-[#183325] font-semibold">
                       {fw.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
+                  <h3 className="text-lg font-serif font-bold text-[#F4F7F5] mb-1">
                     {fw.name}
                   </h3>
-                  <div className="text-xs font-medium text-[#FF5A1F] mb-3">
+                  <div className="text-xs font-mono font-semibold text-[#E6CA85] mb-3">
                     {fw.scope}
                   </div>
 
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                  <p className="text-xs text-[#8CA395] leading-relaxed mb-5">
                     {fw.description}
                   </p>
 
-                  <div className="pt-4 border-t border-[var(--border-color)] space-y-2">
+                  <div className="pt-4 border-t border-[#183325] space-y-2">
                     {fw.coverage.map((cItem, cIdx) => (
-                      <div key={cIdx} className="flex items-start gap-2 text-xs text-slate-700 dark:text-slate-300">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#FF5A1F] shrink-0 mt-0.5" />
+                      <div key={cIdx} className="flex items-start gap-2 text-xs text-[#E2E8F0]">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981] shrink-0 mt-0.5" />
                         <span>{cItem}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="pt-5 mt-6 border-t border-[var(--border-color)]">
+                <div className="pt-5 mt-6 border-t border-[#183325]">
                   <button
                     onClick={onOpenModal}
-                    className="text-xs font-bold text-slate-900 dark:text-white hover:text-[#FF5A1F] dark:hover:text-[#FF5A1F] flex items-center gap-1.5 transition-colors"
+                    className="text-xs font-mono font-bold uppercase tracking-wider text-[#E6CA85] hover:text-white flex items-center gap-1.5 transition-colors"
                   >
                     <span>Request Audit Checklist</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -147,25 +147,6 @@ export default function ComplianceSection({ onOpenModal }: ComplianceSectionProp
               </div>
             );
           })}
-        </div>
-
-        {/* Advisory Strip */}
-        <div className="mt-12 p-6 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-6 h-6 text-[#FF5A1F]" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white">Need an Emergency CERT-In or RBI Compliance Audit?</h4>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Our certified auditors provide rapid gap analysis and remediation roadmaps within 48 hours.</p>
-            </div>
-          </div>
-          <button
-            onClick={onOpenModal}
-            className="px-5 py-2.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 hover:border-[#FF5A1F] dark:hover:border-[#FF5A1F] transition-colors whitespace-nowrap"
-          >
-            Contact GRC Advisory Team
-          </button>
         </div>
 
       </div>

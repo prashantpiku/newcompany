@@ -1,16 +1,7 @@
 'use client';
 
 import React from 'react';
-import { 
-  Wrench, 
-  AlertTriangle, 
-  Network, 
-  ShieldX, 
-  Workflow, 
-  Clock, 
-  ArrowRight,
-  LifeBuoy
-} from 'lucide-react';
+import { LifeBuoy, ArrowRight } from 'lucide-react';
 
 interface TroubleshootingSectionProps {
   onOpenModal: () => void;
@@ -45,31 +36,31 @@ export default function TroubleshootingSection({ onOpenModal }: TroubleshootingS
   ];
 
   return (
-    <section className="py-24 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
+    <section className="py-24 border-b border-[#183325] bg-[#050E09]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-safety text-xs font-semibold uppercase tracking-wider mb-4">
-              Critical Engineering Support
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-emerald text-[11px] font-mono uppercase tracking-wider mb-4 font-semibold">
+              Critical Engineering Escalations
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#F4F7F5] tracking-tight">
               Post-Implementation Troubleshooting & P1 War-Rooms
             </h2>
-            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-              When standard vendor documentation falls short during live enterprise outages, our seasoned Level 3 engineers 
-              step in to isolate, debug, and remediate the issue alongside your OEM support contracts.
+            <p className="mt-3 text-base text-[#8CA395] font-light">
+              When vendor documentation falls short during live enterprise outages, our seasoned Level 3 engineers 
+              isolate, debug, and remediate the root cause alongside OEM TAC channels.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 self-start md:self-auto">
-            <span className="p-2 rounded-lg bg-orange-50 text-[#FF5A1F] dark:bg-orange-950/30 border border-orange-200 dark:border-orange-800">
+          <div className="flex items-center gap-2.5 self-start md:self-auto">
+            <span className="p-2.5 rounded-lg bg-[#08140E] text-[#C5A059] border border-[#183325]">
               <LifeBuoy className="w-5 h-5" />
             </span>
-            <div className="text-xs">
-              <div className="font-bold text-slate-900 dark:text-white">Emergency TAC Escalation</div>
-              <div className="text-slate-500">24×7 Escalation Desk</div>
+            <div className="text-xs font-mono">
+              <div className="font-bold text-[#F4F7F5]">Emergency TAC Escalation</div>
+              <div className="text-[#8CA395]">24×7 War-Room Desk</div>
             </div>
           </div>
         </div>
@@ -79,41 +70,41 @@ export default function TroubleshootingSection({ onOpenModal }: TroubleshootingS
           {commonEscalations.map((item, idx) => (
             <div
               key={idx}
-              className="enterprise-card rounded-xl p-7 flex flex-col justify-between"
+              className="royal-card rounded-xl p-7 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-[11px] font-mono font-semibold text-[#FF5A1F] uppercase tracking-wider">
+                  <span className="text-[11px] font-mono font-semibold text-[#E6CA85] uppercase tracking-wider">
                     {item.oem}
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#08140E] border border-[#183325] text-[#8CA395]">
                     SLA ESCALATION
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
+                <h3 className="text-lg font-serif font-bold text-[#F4F7F5] mb-3">
                   {item.title}
                 </h3>
 
                 <div className="space-y-3 text-xs mb-6">
-                  <div className="p-3 rounded bg-red-50/70 dark:bg-red-950/20 border border-red-200/50 dark:border-red-900/30 text-slate-700 dark:text-slate-300">
-                    <span className="font-bold text-red-600 dark:text-red-400 block mb-1">Issue Symptom:</span>
+                  <div className="p-3.5 rounded bg-[#08140E] border border-[#183325] text-[#8CA395]">
+                    <span className="font-mono font-bold text-rose-400 block mb-1">Issue Symptom:</span>
                     {item.problem}
                   </div>
-                  <div className="p-3 rounded bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/50 dark:border-emerald-900/30 text-slate-700 dark:text-slate-300">
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">RYMA Engineering Resolution:</span>
+                  <div className="p-3.5 rounded bg-[#08140E] border border-[#183325] text-[#E2E8F0]">
+                    <span className="font-mono font-bold text-[#34D399] block mb-1">RYMA Engineering Resolution:</span>
                     {item.resolution}
                   </div>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[var(--border-color)] flex items-center justify-between">
-                <span className="text-xs text-slate-500">Root-Cause Analysis (RCA) delivered with every fix</span>
+              <div className="pt-4 border-t border-[#183325] flex items-center justify-between">
+                <span className="text-xs font-mono text-[#8CA395]">Root-Cause Analysis (RCA) delivered</span>
                 <button
                   onClick={onOpenModal}
-                  className="text-xs font-bold text-[#FF5A1F] hover:text-[#E04810] flex items-center gap-1 transition-colors"
+                  className="text-xs font-mono font-bold uppercase tracking-wider text-[#E6CA85] hover:text-white flex items-center gap-1 transition-colors"
                 >
-                  <span>Engage Level 3 Support</span>
+                  <span>Engage L3 Support</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>

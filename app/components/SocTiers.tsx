@@ -1,190 +1,159 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Shield, Eye, AlertTriangle, Flame, Clock, Check, ArrowRight, UserCheck, ShieldAlert, Terminal } from 'lucide-react';
+import React from 'react';
+import { 
+  ShieldAlert, 
+  Search, 
+  Terminal, 
+  Clock, 
+  CheckCircle2, 
+  ArrowRight,
+  Activity
+} from 'lucide-react';
 
 interface SocTiersProps {
   onOpenModal: () => void;
 }
 
 export default function SocTiers({ onOpenModal }: SocTiersProps) {
-  const [activeTab, setActiveTab] = useState<'L1' | 'L2' | 'L3'>('L1');
-
-  const socTiersData = {
-    L1: {
-      level: 'Level 1',
-      title: '24/7 Real-Time Alert Triage & Signal Noise Filtering',
-      targetAudience: 'First responder monitoring for all security tools',
-      responseSLA: '5-Minute Initial Alert Triage SLA',
-      responsibilities: [
-        '24/7/365 continuous queue monitoring across EDR, SASE & Firewalls',
-        'Noise suppression and false-positive filtering to prevent alert fatigue',
-        'Initial alert severity tagging and threat validation',
-        'Standard Operating Procedure (SOP) notification dispatch'
+  const tiers = [
+    {
+      level: 'Tier 1',
+      title: 'Triage & Alert Verification',
+      role: '24×7 Eyes-on-Glass Monitoring',
+      sla: '< 15 Min SLA',
+      icon: ShieldAlert,
+      description: 'Continuous ingest and first-pass triage of alerts streaming from your EDR, SIEM, Firewalls, and Cloud Workloads.',
+      tasks: [
+        'Real-time alert queue filtering & noise elimination',
+        'Verification of true-positives vs false-alarms',
+        'Initial host and user context enrichment',
+        'Immediate ticketing and escalation to Tier 2'
       ],
-      deliverables: [
-        'Validated alert tickets with context',
-        'Initial user & IP enrichment details',
-        'Daily SOC alert summary digest'
-      ],
-      analystProfile: 'Certified Junior SOC Analyst (CompTIA Security+, CEH)',
-      badgeColor: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-400'
+      deliverable: 'Clean, verified incident tickets with preliminary impact scoring.'
     },
-    L2: {
-      level: 'Level 2',
-      title: 'Deep Incident Investigation & Host/Network Containment',
-      targetAudience: 'Intermediate threat investigation & active incident response',
-      responseSLA: '15-Minute Containment & Remediation SLA',
-      responsibilities: [
-        'Root-cause analysis correlating logs across Netskope, Crowdstrike, Palo Alto, etc.',
-        'Network isolation of compromised endpoints & user session termination',
-        'Custom policy tuning to permanently block attack vectors',
-        'Playbook execution for ransomware, phishing, and account takeover'
+    {
+      level: 'Tier 2',
+      title: 'Deep Investigation & Scoping',
+      role: 'Incident Response & Containment',
+      sla: '< 30 Min SLA',
+      icon: Search,
+      highlight: true,
+      description: 'Senior incident handlers correlating multi-stage attack vectors across network logs, endpoint telemetry, and identity trails.',
+      tasks: [
+        'Endpoint isolation & compromised account disablement',
+        'Process tree execution & command-line decoding',
+        'Lateral movement detection and scope mapping',
+        'Mitigation guidance and active firewall IP blocking'
       ],
-      deliverables: [
-        'Comprehensive Incident Investigation Reports',
-        'Endpoint containment & process kill confirmation',
-        'IOC (Indicators of Compromise) extraction & blocklisting'
-      ],
-      analystProfile: 'Senior Incident Responder (CySA+, GCIH, CrowdStrike CCFA)',
-      badgeColor: 'border-blue-500/30 bg-blue-500/10 text-blue-400'
+      deliverable: 'Contained threat perimeter, detailed attack timeline, and actionable remediation.'
     },
-    L3: {
-      level: 'Level 3',
-      title: 'Advanced Threat Hunting, Forensics & Crisis Incident Command',
-      targetAudience: 'Complex zero-day escalation & advanced threat hunting',
-      responseSLA: 'Immediate Incident Commander War Room Bridge',
-      responsibilities: [
-        'Hypothesis-driven pro-active threat hunting across raw telemetry',
-        'Reverse engineering of suspicious binaries & custom malware payloads',
-        'Custom detection engineering (SIEM rules, YARA, Sigma rules)',
-        'Direct CISO crisis communication & C-level briefing representation'
+    {
+      level: 'Tier 3',
+      title: 'Threat Hunting & Forensics',
+      role: 'Advanced Cyber Defense & Engineering',
+      sla: '< 1 Hr SLA',
+      icon: Terminal,
+      description: 'Principal forensic analysts and detection engineers handling advanced persistent threats (APT), malware reverse engineering, and custom detection.',
+      tasks: [
+        'Proactive threat hunting aligned with MITRE ATT&CK',
+        'Memory dump analysis and malware payload unpacking',
+        'Root-cause forensic reporting for regulatory reporting',
+        'Custom SIEM/EDR detection rule engineering'
       ],
-      deliverables: [
-        'Executive Forensics & Root-Cause Post-Mortem',
-        'Custom Detection Rules added to security tools',
-        'Zero-day mitigation strategy & hardening roadmap'
-      ],
-      analystProfile: 'Principal Cyber Engineer / Lead Threat Hunter (CISSP, GREM, PCNSE)',
-      badgeColor: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+      deliverable: 'Comprehensive forensic RCA report, IOC feeds, and customized defense rules.'
     }
-  };
-
-  const currentTier = socTiersData[activeTab];
+  ];
 
   return (
-    <section id="soc-matrix" className="py-20 md:py-28 relative bg-[var(--bg-primary)]">
+    <section id="soc" className="py-24 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-mono uppercase tracking-wider font-semibold">
-            <Shield className="w-4 h-4" />
-            24/7 Managed SOC Operations
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-safety text-xs font-semibold uppercase tracking-wider mb-4">
+              Managed Cyber Defense
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              24×7 Managed SOC: Level 1 to Level 3 Tiers
+            </h2>
+            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
+              Building an internal round-the-clock SOC requires a minimum of 8–10 dedicated analysts plus tooling. 
+              RYMA provides turnkey, SLA-backed SOC operations integrated directly into your existing telemetry stack.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[var(--text-main)]">
-            Multi-Tier Managed SOC <br />
-            <span className="text-emerald-400">From Level 1 to Level 3</span>
-          </h2>
-          <p className="text-base sm:text-lg text-[var(--text-muted)]">
-            Whether you need round-the-clock Level 1 triage, Level 2 active containment, or Level 3 threat hunting, RYMA delivers tiered SOC coverage customized for your security tools.
-          </p>
+
+          <div className="flex items-center gap-3 self-start md:self-auto">
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold px-3 py-1.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+              <Activity className="w-3.5 h-3.5 animate-pulse" />
+              GLOBAL SOC ACTIVE
+            </span>
+          </div>
         </div>
 
-        {/* Level Tabs (L1, L2, L3) */}
-        <div className="grid grid-cols-3 gap-3 max-w-2xl mx-auto mb-10 p-2 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)]">
-          {(['L1', 'L2', 'L3'] as const).map((tierKey) => (
-            <button
-              key={tierKey}
-              onClick={() => setActiveTab(tierKey)}
-              className={`py-3.5 px-4 rounded-xl font-mono text-sm font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-2 ${
-                activeTab === tierKey
-                  ? 'bg-gradient-to-r from-cyan-500 to-emerald-500 text-black shadow-glow-cyan'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
-              }`}
-            >
-              <span className="text-xs uppercase font-extrabold font-sans">{tierKey === 'L1' ? 'Level 1' : tierKey === 'L2' ? 'Level 2' : 'Level 3'}</span>
-              <span className="text-[10px] opacity-80 hidden sm:inline">
-                {tierKey === 'L1' ? 'Triage' : tierKey === 'L2' ? 'Investigation' : 'Threat Hunting'}
-              </span>
-            </button>
-          ))}
-        </div>
+        {/* Tiers Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {tiers.map((tier, idx) => {
+            const Icon = tier.icon;
+            return (
+              <div
+                key={idx}
+                className={`enterprise-card rounded-xl p-8 flex flex-col justify-between relative ${
+                  tier.highlight ? 'border-[#FF5A1F] shadow-md ring-1 ring-[#FF5A1F]/20' : ''
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-800 text-[#FF5A1F]">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-mono font-bold text-slate-500 uppercase">{tier.level}</span>
+                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#FF5A1F]/10 text-[#FF5A1F] font-semibold border border-[#FF5A1F]/20">
+                        {tier.sla}
+                      </span>
+                    </div>
+                  </div>
 
-        {/* Active Tier Detailed Display Box */}
-        <div className="p-8 sm:p-10 rounded-3xl border border-[var(--border-color)] bg-[var(--glass-bg)] backdrop-blur-xl relative overflow-hidden">
-          
-          <div className="flex flex-col lg:flex-row items-start justify-between gap-6 border-b border-[var(--border-color)] pb-6 mb-8">
-            <div>
-              <div className="flex items-center gap-3 mb-2">
-                <span className={`px-3 py-1 rounded-full text-xs font-mono font-bold ${currentTier.badgeColor}`}>
-                  SOC {currentTier.level}
-                </span>
-                <span className="text-xs text-[var(--text-muted)] font-mono flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-cyan-400" />
-                  SLA: {currentTier.responseSLA}
-                </span>
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-main)]">{currentTier.title}</h3>
-              <p className="text-xs text-[var(--text-muted)] mt-1 font-mono">{currentTier.targetAudience}</p>
-            </div>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">
+                    {tier.title}
+                  </h3>
+                  <div className="text-xs font-semibold text-[#FF5A1F] mb-4">
+                    {tier.role}
+                  </div>
 
-            <button
-              onClick={onOpenModal}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-black font-extrabold text-xs sm:text-sm shrink-0 hover:scale-105 transition-transform"
-            >
-              Deploy {currentTier.level} SOC Analysts
-            </button>
-          </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+                    {tier.description}
+                  </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            
-            {/* Responsibilities */}
-            <div className="space-y-4">
-              <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-400 flex items-center gap-2">
-                <Terminal className="w-4 h-4" />
-                Core Operations & Responsibilities
-              </h4>
-              <ul className="space-y-3">
-                {currentTier.responsibilities.map((resp, i) => (
-                  <li key={i} className="flex items-start gap-3 text-xs sm:text-sm text-[var(--text-main)]">
-                    <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>{resp}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Deliverables & Staff Profile */}
-            <div className="space-y-6">
-              <div className="space-y-4">
-                <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-400 flex items-center gap-2">
-                  <Eye className="w-4 h-4" />
-                  Key SOC Deliverables
-                </h4>
-                <ul className="space-y-2">
-                  {currentTier.deliverables.map((del, i) => (
-                    <li key={i} className="p-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-secondary)] text-xs text-[var(--text-main)] font-semibold flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-full bg-cyan-400" />
-                      {del}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="p-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10">
-                <div className="text-[11px] font-mono text-emerald-400 font-bold uppercase mb-1 flex items-center gap-1">
-                  <UserCheck className="w-3.5 h-3.5" />
-                  Lent Resource Profile
+                  <div className="pt-4 border-t border-[var(--border-color)] space-y-2.5 mb-6">
+                    <div className="text-[11px] font-mono uppercase font-bold text-slate-500">Key Operational Duties:</div>
+                    {tier.tasks.map((task, tIdx) => (
+                      <div key={tIdx} className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#FF5A1F] shrink-0 mt-0.5" />
+                        <span>{task}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="text-xs font-bold text-[var(--text-main)]">
-                  {currentTier.analystProfile}
+
+                <div className="pt-5 border-t border-[var(--border-color)]">
+                  <div className="text-[11px] text-slate-500 mb-4 bg-slate-50 dark:bg-slate-900/50 p-2.5 rounded border border-[var(--border-color)]">
+                    <span className="font-semibold text-slate-700 dark:text-slate-300">Output: </span>
+                    {tier.deliverable}
+                  </div>
+                  <button
+                    onClick={onOpenModal}
+                    className="w-full py-2.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-[#FF5A1F] text-slate-800 hover:text-white dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-[#FF5A1F] dark:hover:text-white transition-colors flex items-center justify-center gap-1.5"
+                  >
+                    <span>Deploy {tier.level} Pod</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
-            </div>
-
-          </div>
-
+            );
+          })}
         </div>
 
       </div>

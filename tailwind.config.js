@@ -9,40 +9,38 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        cyber: {
-          bg: '#070B12',
-          surface: '#0F172A',
-          card: '#131C31',
-          accent: '#00F0FF',
-          green: '#00FF9D',
-          purple: '#A855F7',
-          border: 'rgba(0, 240, 255, 0.15)',
+        slate: {
+          950: '#0B0F19',
+          900: '#0F172A',
+          800: '#1E293B',
+          700: '#334155',
+          600: '#475569',
+          500: '#64748B',
+          400: '#94A3B8',
+          300: '#CBD5E1',
+          200: '#E2E8F0',
+          100: '#F1F5F9',
+          50: '#F8FAFC',
         },
-        light: {
-          bg: '#F8FAFC',
-          surface: '#FFFFFF',
-          card: '#F1F5F9',
-          accent: '#2563EB',
-          teal: '#0D9488',
-          text: '#0F172A',
-          subtext: '#475569',
-          border: '#E2E8F0',
-        }
+        fog: {
+          50: '#FAFBFD',
+          100: '#F3F5F9',
+          200: '#E8ECF2',
+          300: '#D9E0EB',
+          400: '#94A3B8',
+          500: '#64748B',
+        },
+        safety: {
+          orange: '#FF5A1F',
+          dark: '#E04810',
+          light: '#FFF2EB',
+          muted: 'rgba(255, 90, 31, 0.12)',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        mono: ['Fira Code', 'monospace'],
+        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'cyber-grid': 'linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px)',
-        'light-grid': 'linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px)',
-      },
-      boxShadow: {
-        'glow-cyan': '0 0 25px -5px rgba(0, 240, 255, 0.4)',
-        'glow-green': '0 0 25px -5px rgba(0, 255, 157, 0.4)',
-        'glow-blue': '0 0 25px -5px rgba(37, 99, 235, 0.3)',
-      }
     },
   },
   plugins: [],

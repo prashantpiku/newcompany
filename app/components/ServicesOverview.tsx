@@ -1,110 +1,161 @@
 'use client';
 
 import React from 'react';
-import { Wrench, ShieldAlert, Cpu, Settings, CheckCircle2, RefreshCw, Zap, Headphones, Network, Activity } from 'lucide-react';
+import { 
+  ShieldCheck, 
+  Settings2, 
+  Headphones, 
+  Network, 
+  FileCheck2, 
+  TerminalSquare, 
+  ArrowRight,
+  CheckCircle2
+} from 'lucide-react';
 
-interface ServicesProps {
+interface ServicesOverviewProps {
   onOpenModal: () => void;
 }
 
-export default function ServicesOverview({ onOpenModal }: ServicesProps) {
-  const services = [
+export default function ServicesOverview({ onOpenModal }: ServicesOverviewProps) {
+  const servicePillars = [
     {
-      icon: Network,
-      title: 'Networking Implementations & Architecture',
-      subtitle: 'Enterprise SD-WAN, Datacenter Fabrics & ZTNA',
-      description: 'Turnkey network engineering: greenfield deployment, SD-WAN branch interconnectivity, BGP/OSPF core routing, 802.1X NAC (Cisco ISE), and Zero Trust Network Architecture (ZTNA).',
-      bullets: [
-        'Enterprise Switching, Router & SD-WAN deployment (Cisco, Arista, Juniper)',
-        'Datacenter spine-leaf fabrics (VXLAN EVPN) & Cloud VPC interconnectivity',
-        '802.1X NAC, Microsegmentation & VPN replacement cutovers'
-      ],
-      color: 'border-blue-500/30 bg-blue-500/[0.03]',
-      iconColor: 'text-blue-400'
-    },
-    {
-      icon: Activity,
-      title: 'Day-to-Day Operations Management',
-      subtitle: 'Continuous Network & Security Infrastructure Hygiene',
-      description: 'Full operational stewardship of your network switches, firewalls, and cloud security tools. We take care of daily VLAN adjustments, routing optimization, firmware patching, and bandwidth tuning.',
-      bullets: [
-        'Daily network configuration changes, VLAN provisioning & ACL updates',
-        'Automated firmware updates, backups & config rollback verification',
-        'Bandwidth utilization, QoS prioritization & SLA performance monitoring'
-      ],
-      color: 'border-emerald-500/30 bg-emerald-500/[0.03]',
-      iconColor: 'text-emerald-400'
+      icon: Settings2,
+      category: 'Design & Deployment',
+      title: 'Turnkey Implementation & Migration',
+      description: 'End-to-end architecture design, zero-impact cutovers, high-availability cluster deployments, and cloud security integrations.',
+      deliverables: [
+        'Greenfield SASE, Firewall & SD-WAN rollout',
+        'Legacy-to-Cloud migration & rule-base sanitization',
+        'Gold standard hardening and automated health tests',
+        'OEM best-practice configuration reviews'
+      ]
     },
     {
       icon: Headphones,
-      title: 'Multi-Tiered Troubleshooting (L1–L3)',
-      subtitle: '15-Minute Guaranteed NOC & SOC SLA',
-      description: 'When BGP routes flap, WAN circuits drop, or SASE steering breaks, our certified network & security engineers diagnose and fix the root cause immediately with zero escalation delays.',
-      bullets: [
-        'Level 1: 24/7 Link monitoring, port diagnostics & initial triage',
-        'Level 2: Packet trace analysis, SD-WAN failover & routing fixes',
-        'Level 3: Core BGP/OSPF crisis repair & carrier/vendor ticket escalation'
-      ],
-      color: 'border-purple-500/30 bg-purple-500/[0.03]',
-      iconColor: 'text-purple-400'
+      category: 'Managed Operations',
+      title: 'Day-to-Day Administration & Lifecycle',
+      description: 'Proactive management of security infrastructure without burdening internal teams with routine operational overhead.',
+      deliverables: [
+        'Policy updates, NAT rules, URL & App-ID filtering',
+        'Signature updates, OS patch management & hotfixes',
+        'SSL certificate rotations and license lifecycle tracking',
+        'Automated configuration backup and drift detection'
+      ]
+    },
+    {
+      icon: TerminalSquare,
+      category: 'Incident & Escalation',
+      title: 'Post-Implementation Troubleshooting',
+      description: 'Rapid resolution for complex Layer 3 to Layer 7 issues, latency anomalies, VPN tunnel drops, and false-positive blocks.',
+      deliverables: [
+        'P1/P2 critical incident war-room coordination',
+        'Deep packet inspection & TCP dump triage',
+        'Direct OEM TAC escalation (Priority 1 handling)',
+        'Root Cause Analysis (RCA) and preventive action plans'
+      ]
+    },
+    {
+      icon: Network,
+      category: 'Network Operations',
+      title: 'Enterprise NOC & Network Implementation',
+      description: 'Full-lifecycle routing, switching, data center fabrics, and wireless management across multi-vendor networks.',
+      deliverables: [
+        'Cisco, Arista & Juniper campus/DC implementation',
+        'BGP/OSPF tuning, SD-WAN mesh and QoS policies',
+        '24×7 link monitoring, packet loss & jitter tracking',
+        'Firmware compliance and configuration rollback'
+      ]
+    },
+    {
+      icon: ShieldCheck,
+      category: 'Cyber Defense',
+      title: 'Managed SOC & Incident Response',
+      description: 'Round-the-clock threat monitoring, SIEM correlation, triage, and threat containment with SLA-backed response times.',
+      deliverables: [
+        '24×7 L1 event monitoring & alarm validation',
+        'L2 deep-dive investigation & threat correlation',
+        'L3 advanced threat hunting, malware forensics & IR',
+        'Continuous SIEM/EDR detection rule fine-tuning'
+      ]
+    },
+    {
+      icon: FileCheck2,
+      category: 'GRC & Governance',
+      title: 'Compliance, Audits & Zero Trust Advisory',
+      description: 'Strategic advisory, risk gap analysis, audit readiness, and compliance posture validation against global frameworks.',
+      deliverables: [
+        'ISO 27001, SOC 2 Type II, NIST 800-53 gap analysis',
+        'DPDP (India), GDPR (EU), HIPAA, PCI DSS 4.0 audits',
+        'RBI Cyber Security Framework & CERT-In compliance',
+        'Vulnerability Assessment & Penetration Testing (VAPT)'
+      ]
     }
   ];
 
   return (
-    <section id="services" className="py-20 md:py-28 relative bg-[var(--bg-secondary)] border-y border-[var(--border-color)]">
+    <section id="services" className="py-24 border-b border-[var(--border-color)] bg-[var(--bg-secondary)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-xs font-mono uppercase tracking-wider font-semibold">
-            <Wrench className="w-4 h-4" />
-            Networking & Cybersecurity Services
+        {/* Section Header */}
+        <div className="max-w-3xl mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-safety text-xs font-semibold uppercase tracking-wider mb-4">
+            Service Capabilities
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[var(--text-main)]">
-            Networking Implementation & <span className="text-blue-400">Operations Management</span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            End-to-End Cyber Infrastructure Lifecycle Management
           </h2>
-          <p className="text-base sm:text-lg text-[var(--text-muted)]">
-            We don't just secure tools—we design, implement, operate, and troubleshoot your underlying enterprise network infrastructure and cloud connectivity 24/7/365.
+          <p className="mt-4 text-base text-slate-600 dark:text-slate-300">
+            From architecture validation to post-implementation operations and round-the-clock SOC monitoring, 
+            RYMA provides structured delivery models tailored to your security posture.
           </p>
         </div>
 
-        {/* 3 Main Service Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-          {services.map((service, index) => {
-            const IconComp = service.icon;
+        {/* Services Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {servicePillars.map((service, index) => {
+            const Icon = service.icon;
             return (
-              <div
+              <div 
                 key={index}
-                className={`p-8 rounded-3xl border ${service.color} backdrop-blur-md flex flex-col justify-between hover:scale-[1.02] transition-transform duration-300 shadow-lg`}
+                className="enterprise-card rounded-xl p-8 flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-14 h-14 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center mb-6 shadow-inner">
-                    <IconComp className={`w-7 h-7 ${service.iconColor}`} />
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="p-3 rounded-lg bg-slate-100 dark:bg-slate-800 text-[#FF5A1F] border border-slate-200 dark:border-slate-700">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold">
+                      {service.category}
+                    </span>
                   </div>
 
-                  <h3 className="text-2xl font-extrabold text-[var(--text-main)] mb-1">{service.title}</h3>
-                  <p className="text-xs font-mono font-bold text-cyan-400 mb-4">{service.subtitle}</p>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
+                    {service.title}
+                  </h3>
 
-                  <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
+                  <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
                     {service.description}
                   </p>
 
-                  <ul className="space-y-3 mb-8">
-                    {service.bullets.map((bullet, bIdx) => (
-                      <li key={bIdx} className="flex items-start gap-2.5 text-xs text-[var(--text-main)] font-medium">
-                        <CheckCircle2 className={`w-4 h-4 ${service.iconColor} shrink-0 mt-0.5`} />
-                        {bullet}
-                      </li>
+                  <div className="border-t border-[var(--border-color)] pt-5 space-y-2.5">
+                    {service.deliverables.map((item, dIdx) => (
+                      <div key={dIdx} className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#FF5A1F] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
 
-                <button
-                  onClick={onOpenModal}
-                  className="w-full py-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] hover:border-cyan-400 text-xs font-bold text-[var(--text-main)] transition-colors"
-                >
-                  Request {service.title}
-                </button>
+                <div className="pt-6 mt-6 border-t border-[var(--border-color)]">
+                  <button
+                    onClick={onOpenModal}
+                    className="text-xs font-bold text-[#FF5A1F] hover:text-[#E04810] flex items-center gap-1.5 transition-colors group"
+                  >
+                    <span>Engage for this capability</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </button>
+                </div>
               </div>
             );
           })}

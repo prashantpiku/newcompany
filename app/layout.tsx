@@ -2,49 +2,38 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'RYMA | Next-Gen Cybersecurity Managed Services & Resource Lending Platform',
-  description: 'Enterprise Cybersecurity Solutions: SASE (Netskope, Zscaler, Prisma Access), Endpoint Security (Trellix, Trend Micro, CrowdStrike), Next-Gen Firewalls (Palo Alto, CheckPoint, Fortinet). Managed SOC Level 1 to Level 3, Turnkey Tool Implementation, Day-to-Day Management & On-Demand Expert Resource Lending.',
+  title: 'RYMA | Pure-Play Cybersecurity Services, Multi-Vendor Architecture & 24×7 SOC',
+  description: 'Pure-play cybersecurity services & consulting: Turnkey Implementation, Day-2 Operations, Regulatory Compliance (ISO 27001, SOC 2, DPDP, RBI), SASE, Firewalls, EDR/XDR, Networking, and SLA-backed 24×7 L1–L3 SOC with Specialist Co-Sourcing.',
   keywords: [
     'RYMA Cybersecurity',
-    'SASE Managed Services',
-    'Netskope Implementation',
-    'Zscaler Management',
-    'Prisma Access Engineers',
-    'CrowdStrike EDR SOC',
-    'Trellix XDR Management',
-    'Trend Micro Endpoint Security',
-    'Palo Alto Firewall Engineers',
-    'CheckPoint Firewall Managed Services',
-    'Fortinet Support',
-    'Level 1 to Level 3 SOC Services',
-    'Cybersecurity Resource Lending',
-    'Lend Cyber Engineers',
-    'Outsourced Security Operations'
+    'Pure-Play Cybersecurity Services',
+    'Cybersecurity Consulting India',
+    'SASE Implementation Netskope Zscaler Prisma',
+    'Next-Gen Firewall Palo Alto Fortinet CheckPoint',
+    'CrowdStrike Falcon Trellix SentinelOne MDR',
+    'Enterprise Network Operations Cisco Arista Juniper',
+    'Managed SOC L1 L2 L3',
+    'DPDP Act Compliance Audit',
+    'ISO 27001 Certification Readiness',
+    'SOC 2 Type II Preparation',
+    'Cybersecurity Resource Lending Co-Sourcing',
+    'Post Implementation Troubleshooting P1 War Room'
   ],
-  authors: [{ name: 'RYMA Cyber Systems' }],
-  creator: 'RYMA Cyber Systems',
-  publisher: 'RYMA Cybersecurity Solutions',
+  authors: [{ name: 'RYMA Cyber Defense Technologies' }],
+  creator: 'RYMA Cyber Defense Technologies',
+  publisher: 'RYMA Cyber Defense Technologies',
   openGraph: {
-    title: 'RYMA | Stop Hiring, Start Lending - Modern Enterprise Cyber Services & SOC',
-    description: 'Why hire full-time cyber resources when you can lend certified engineers on-demand? Manage Netskope, Zscaler, Crowdstrike, Palo Alto, and 24x7 SOC L1-L3 with 60% cost efficiency.',
-    url: 'https://ryma-cyber.com',
-    siteName: 'RYMA Cybersecurity',
-    images: [
-      {
-        url: 'https://ryma-cyber.com/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'RYMA Cybersecurity Platform & SOC',
-      },
-    ],
+    title: 'RYMA | Pure-Play Cybersecurity Services & Co-Sourcing',
+    description: 'Turnkey OEM deployment, regulatory compliance advisory, multi-vendor NOC/SOC operations, and on-demand specialist lending.',
+    url: 'https://prashantpiku.github.io/newcompany/',
+    siteName: 'RYMA Cyber Systems',
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RYMA | Cybersecurity Tools & Managed Resource Lending',
-    description: 'L1 to L3 SOC, Day-to-day tool management for Netskope, Zscaler, Palo Alto, Crowdstrike & more.',
-    images: ['https://ryma-cyber.com/og-image.jpg'],
+    title: 'RYMA | Enterprise Cybersecurity Architecture & Managed Operations',
+    description: 'Pure-play cybersecurity infrastructure management, SOC operations, and certified OEM engineering pods.',
   },
   robots: {
     index: true,
@@ -57,34 +46,17 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CybersecurityOrganization',
-    name: 'RYMA Cybersecurity Solutions',
-    url: 'https://ryma-cyber.com',
-    logo: 'https://ryma-cyber.com/logo.png',
-    description: 'Premier cybersecurity managed service provider, offering implementation, 24/7 SOC (L1-L3), and resource lending for SASE, Endpoint Security, and Firewalls.',
-    offers: {
-      '@type': 'Offer',
-      itemOffered: [
-        { '@type': 'Service', name: 'SASE Tool Management (Netskope, Zscaler, Prisma Access)' },
-        { '@type': 'Service', name: 'Endpoint Security Management (CrowdStrike, Trellix, Trend Micro)' },
-        { '@type': 'Service', name: 'Next-Gen Firewall Services (Palo Alto, CheckPoint, Fortinet)' },
-        { '@type': 'Service', name: '24/7 Managed SOC Services (Level 1 to Level 3)' },
-        { '@type': 'Service', name: 'Cybersecurity Resource Lending & Staff Augmentation' }
-      ]
-    }
-  };
-
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="scroll-smooth">
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link 
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" 
+          rel="stylesheet" 
         />
       </head>
-      <body className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-main)] transition-colors duration-300 selection:bg-[var(--accent-cyan)] selection:text-black">
+      <body className="antialiased min-h-screen">
         {children}
       </body>
     </html>

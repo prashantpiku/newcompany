@@ -1,503 +1,309 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Cpu, ShieldCheck, Search, Wrench, Activity, Layers, CheckCircle2, ArrowRight, ExternalLink, Sliders, Network } from 'lucide-react';
-
-export interface ToolItem {
-  id: string;
-  name: string;
-  category: 'SASE' | 'Endpoint Security' | 'Firewall' | 'Networking & NOC';
-  tagline: string;
-  description: string;
-  certifications: string[];
-  capabilities: string[];
-  dayToDayScope: string[];
-  troubleshootingSLA: string;
-  socSupportTier: string;
-  colorGrad: string;
-}
-
-export const TOOLS_DATA: ToolItem[] = [
-  // SASE CATEGORY
-  {
-    id: 'netskope',
-    name: 'Netskope',
-    category: 'SASE',
-    tagline: 'Next-Gen Cloud SWG, CASB, ZTNA & Data Loss Prevention',
-    description: 'Comprehensive cloud security platform providing real-time data and threat protection across SaaS, IaaS, and web traffic.',
-    certifications: ['Netskope Certified Cloud Security Admin (NSK200)', 'Netskope Certified Cloud Security Architect'],
-    capabilities: [
-      'Cloud Access Security Broker (CASB)',
-      'Next-Gen Secure Web Gateway (SWG)',
-      'Netskope Private Access (ZTNA)',
-      'Advanced Cloud DLP & Inline Threat Protection'
-    ],
-    dayToDayScope: [
-      'Policy fine-tuning & false-positive elimination',
-      'Tenant steering & client package deployments',
-      'Continuous DLP rule updating & shadow IT discovery'
-    ],
-    troubleshootingSLA: '15-Minute L3 Support SLA for steering & policy outages',
-    socSupportTier: 'L1 to L3 Full SOC Alert Integration',
-    colorGrad: 'from-blue-500 to-cyan-400'
-  },
-  {
-    id: 'zscaler',
-    name: 'Zscaler',
-    category: 'SASE',
-    tagline: 'ZIA (Internet Access) & ZPA (Private Access) Zero Trust Ecosystem',
-    description: 'Industry-leading cloud security platform delivering zero trust access for workforce users, branches, and multi-cloud applications.',
-    certifications: ['Zscaler Certified Cloud Administrator (ZCCA)', 'Zscaler Certified Cloud Professional (ZCCP)'],
-    capabilities: [
-      'Zscaler Internet Access (ZIA) Inline Security',
-      'Zscaler Private Access (ZPA) App Micro-segmentation',
-      'Zscaler Digital Experience (ZDX) Monitoring',
-      'SSL/TLS Deep Packet Inspection & Sandbox'
-    ],
-    dayToDayScope: [
-      'App Connector & ZPA Segment policy updates',
-      'ZCC Agent health monitoring & upgrade rollouts',
-      'URL filtering & Cloud Firewall rule optimization'
-    ],
-    troubleshootingSLA: '15-Minute SLA for ZPA Connector & ZIA steering incidents',
-    socSupportTier: 'L1 Alert Monitoring, L2/L3 Root Cause Investigation',
-    colorGrad: 'from-cyan-400 to-emerald-400'
-  },
-  {
-    id: 'prisma-access',
-    name: 'Prisma Access (Palo Alto)',
-    category: 'SASE',
-    tagline: 'Cloud-Delivered Security & Autonomous DEM',
-    description: 'Palo Alto Networks flagship SSE/SASE solution bringing enterprise firewall capabilities to every remote user and edge location.',
-    certifications: ['Palo Alto PCNSE (Network Security Engineer)', 'Palo Alto PCSAE'],
-    capabilities: [
-      'Cloud-Delivered NGFW Security (FWaaS)',
-      'Autonomous Digital Experience Management (ADEM)',
-      'GlobalProtect & Explicit Proxy Steered Security',
-      'Zero Trust Network Access (ZTNA 2.0)'
-    ],
-    dayToDayScope: [
-      'Prisma Access Panorama policy management',
-      'Service connection & Remote Network onboarding',
-      'Security policy auditing & threat prevention updates'
-    ],
-    troubleshootingSLA: '15-Minute SLA for Panorama & GlobalProtect connectivity',
-    socSupportTier: 'Full L1-L3 Incident Escalation',
-    colorGrad: 'from-indigo-500 to-blue-400'
-  },
-
-  // ENDPOINT SECURITY CATEGORY
-  {
-    id: 'crowdstrike',
-    name: 'CrowdStrike Falcon',
-    category: 'Endpoint Security',
-    tagline: 'AI-Powered EDR, XDR & Falcon Overwatch Threat Graph',
-    description: 'Next-gen endpoint protection platform leveraging single-agent architecture for endpoint detection, threat hunting, and automated remediation.',
-    certifications: ['CrowdStrike Certified Falcon Administrator (CCFA)', 'CrowdStrike Certified Falcon Hunter (CCFH)'],
-    capabilities: [
-      'Falcon Insight EDR & Next-Gen Antivirus (NGAV)',
-      'Falcon Real-Time Response (RTR) Remote Remediation',
-      'Identity Threat Protection & USB Control',
-      'Vulnerability Management & Host Firewall'
-    ],
-    dayToDayScope: [
-      'Sensor policy tuning & exclusion management',
-      'Real-Time Response containment script deployment',
-      'Preventative policy hardening & agent updates'
-    ],
-    troubleshootingSLA: '15-Minute Immediate Isolation SLA for Critical Detections',
-    socSupportTier: '24/7 L1 Alert Triage, L2 Incident Analysis & L3 Forensics',
-    colorGrad: 'from-red-500 to-amber-500'
-  },
-  {
-    id: 'trellix',
-    name: 'Trellix (McAfee + FireEye)',
-    category: 'Endpoint Security',
-    tagline: 'XDR Platform, Endpoint Security (ENS) & ePO Orchestration',
-    description: 'Resilient adaptive threat detection ecosystem combining ePO cloud management, Endpoint Security (ENS), and automated XDR playbooks.',
-    certifications: ['Trellix Certified System Administrator', 'ePO Platform Specialist'],
-    capabilities: [
-      'Trellix Endpoint Security (ENS) Policy Engine',
-      'ePO Cloud & On-Prem Server Orchestration',
-      'Endpoint Detection & Response (EDR)',
-      'File Integrity Monitoring & Application Control'
-    ],
-    dayToDayScope: [
-      'ePO Policy Assignment & Agent deployment',
-      'AMCore definition update monitoring',
-      'Exploit Prevention & Firewall policy tuning'
-    ],
-    troubleshootingSLA: '15-Minute SLA for ePO agent sync & policy failures',
-    socSupportTier: 'L1 Triage, L2 Rule Tuning, L3 Threat Engineering',
-    colorGrad: 'from-purple-500 to-indigo-500'
-  },
-  {
-    id: 'trend-micro',
-    name: 'Trend Micro Vision One',
-    category: 'Endpoint Security',
-    tagline: 'Apex One, Cloud One & Vision One XDR Ecosystem',
-    description: 'Comprehensive endpoint security and XDR solution built for virtual, cloud, and physical enterprise endpoints.',
-    certifications: ['Trend Micro Certified Professional (TMCP)', 'Deep Security Specialist'],
-    capabilities: [
-      'Apex One Endpoint Protection & Sensor',
-      'Vision One Cyber Risk Exposure Management',
-      'Deep Security Virtual Appliance & Vulnerability Protection',
-      'EDR/XDR Telemetry Correlation'
-    ],
-    dayToDayScope: [
-      'Apex Central policy assignment & updates',
-      'Virtual Patching rule deployment & verification',
-      'Exclusion management & false positive resolution'
-    ],
-    troubleshootingSLA: '15-Minute SLA for agent isolation & engine errors',
-    socSupportTier: '24/7 Managed SOC L1 to L3 Support',
-    colorGrad: 'from-emerald-500 to-teal-400'
-  },
-
-  // FIREWALL CATEGORY
-  {
-    id: 'palo-alto',
-    name: 'Palo Alto Networks Firewall',
-    category: 'Firewall',
-    tagline: 'PA-Series NGFW, PAN-OS, Panorama & App-ID Control',
-    description: 'Gold standard Next-Generation Firewalls delivering App-ID, Content-ID, WildFire threat prevention, and high-availability clustering.',
-    certifications: ['Palo Alto PCNSE (Network Security Engineer)', 'Palo Alto PCCET'],
-    capabilities: [
-      'App-ID & User-ID Security Policy Enforcement',
-      'WildFire Cloud & Inline Malware Analysis',
-      'Panorama Centralized Policy & Device Management',
-      'GlobalProtect VPN & Active/Passive HA Failover'
-    ],
-    dayToDayScope: [
-      'Rulebase cleaning, audit, and optimization',
-      'PAN-OS dynamic updates & software upgrades',
-      'SSL Decryption policy implementation & maintenance'
-    ],
-    troubleshootingSLA: '15-Minute SLA for High Availability & Routing Outages',
-    socSupportTier: 'L1 Threat Log Monitoring, L2 Rule Tweaks, L3 HA Crisis',
-    colorGrad: 'from-orange-500 to-red-500'
-  },
-  {
-    id: 'checkpoint',
-    name: 'CheckPoint Firewall',
-    category: 'Firewall',
-    tagline: 'Quantum Security Gateways & SmartConsole R81+ Orchestration',
-    description: 'High-performance Quantum security gateways engineered for unified threat management, SandBlast zero-day protection, and SmartConsole.',
-    certifications: ['CheckPoint Certified Security Administrator (CCSA)', 'CheckPoint Certified Security Expert (CCSE)'],
-    capabilities: [
-      'SmartConsole R81.x Unified Policy Engine',
-      'Threat Emulation & Threat Extraction (SandBlast)',
-      'Identity Awareness & VPN Remote Access',
-      'ClusterXL High Availability & SecureXL Acceleration'
-    ],
-    dayToDayScope: [
-      'SmartConsole policy compilation & installation',
-      'Gateway hotfix updates & Jumbo Take updates',
-      'Threat Prevention policy tuning & Anti-Bot monitoring'
-    ],
-    troubleshootingSLA: '15-Minute SLA for Gateway ClusterXL Failover Errors',
-    socSupportTier: 'Full L1 to L3 SmartView Log Analysis & Remediation',
-    colorGrad: 'from-pink-500 to-rose-500'
-  },
-  {
-    id: 'fortinet',
-    name: 'Fortinet FortiGate Firewall',
-    category: 'Firewall',
-    tagline: 'FortiGate NGFW, FortiOS & Security Fabric Integration',
-    description: 'Ultra-fast ASIC-accelerated next-gen firewalls, secure SD-WAN, and Security Fabric orchestration managed via FortiManager.',
-    certifications: ['Fortinet NSE 4 / NSE 7 Network Security Architect'],
-    capabilities: [
-      'FortiOS Next-Gen Security & IPS Rules',
-      'Secure SD-WAN & Dynamic Path Selection',
-      'FortiManager & FortiAnalyzer Central Analytics',
-      'FortiClient ZTNA Telemetry Integration'
-    ],
-    dayToDayScope: [
-      'FortiManager policy package installation',
-      'IPS/AV signature updates & web filter overrides',
-      'VPN tunnel troubleshooting & SD-WAN health check tuning'
-    ],
-    troubleshootingSLA: '15-Minute SLA for SD-WAN & BGP/OSPF Routing Issues',
-    socSupportTier: '24/7 FortiAnalyzer L1 Triage & L2/L3 Engineering',
-    colorGrad: 'from-amber-500 to-yellow-400'
-  },
-
-  // NETWORKING & NOC CATEGORY
-  {
-    id: 'cisco-networking',
-    name: 'Cisco Enterprise Networking',
-    category: 'Networking & NOC',
-    tagline: 'Catalyst Switching, ISR/ASR Routing, Meraki SD-WAN & Cisco ISE',
-    description: 'End-to-end enterprise network architecture, SD-WAN branch interconnectivity, datacenter switching, and Network Access Control (NAC).',
-    certifications: ['Cisco Certified Network Associate (CCNA)', 'Cisco Certified Network Professional (CCNP Enterprise)', 'Cisco CCIE Infrastructure'],
-    capabilities: [
-      'Cisco Catalyst 9000 & Nexus Datacenter Switching',
-      'Cisco SD-WAN (Viptela) & Meraki Cloud Management',
-      'Cisco ISE (Identity Services Engine) NAC & 802.1X',
-      'BGP, OSPF, EIGRP & VXLAN EVPN Fabric Design'
-    ],
-    dayToDayScope: [
-      'VLAN creation, trunking & STP loop prevention tuning',
-      'Cisco IOS-XE / NX-OS firmware patching & backups',
-      'Bandwidth monitoring & QoS policy adjustment'
-    ],
-    troubleshootingSLA: '15-Minute SLA for Core Routing & BGP Flaps',
-    socSupportTier: '24/7 NOC Monitoring L1-L3 & TAC Escalation',
-    colorGrad: 'from-blue-600 to-teal-400'
-  },
-  {
-    id: 'arista-networks',
-    name: 'Arista Networks & CloudVision',
-    category: 'Networking & NOC',
-    tagline: 'High-Speed Cloud Networking, EOS & VXLAN Fabrics',
-    description: 'Datacenter and cloud networking architecture leveraging Arista EOS software and CloudVision for automated telemetric management.',
-    certifications: ['Arista Certified Network Associate (ACNA)', 'Arista Certified Engineering Expert (ACE)'],
-    capabilities: [
-      'Arista EOS High-Performance Datacenter Switching',
-      'CloudVision Portal Automated Telemetry & Config Management',
-      'EVPN VXLAN Datacenter Microsegmentation',
-      'Multi-Chassis Link Aggregation (MLAG)'
-    ],
-    dayToDayScope: [
-      'CloudVision change control & automated rollback',
-      'Datacenter spine-leaf fabric telemetry health audits',
-      'Optic transceiver & port error rate troubleshooting'
-    ],
-    troubleshootingSLA: '15-Minute SLA for Datacenter Leaf-Spine Outages',
-    socSupportTier: '24/7 NOC Datacenter Operations L1-L3',
-    colorGrad: 'from-sky-500 to-cyan-300'
-  },
-  {
-    id: 'juniper-networks',
-    name: 'Juniper Networks & Mist AI',
-    category: 'Networking & NOC',
-    tagline: 'Junos OS Routing, EX/MX Switches & Mist AI Infrastructure',
-    description: 'Carrier-grade routing, enterprise campus switching, and AI-driven wireless and branch operations managed via Juniper Mist AI.',
-    certifications: ['Juniper Networks Certified Specialist (JNCIS)', 'Juniper Certified Professional (JNCIP)', 'JNCIE Enterprise'],
-    capabilities: [
-      'Junos OS Core Routing & EX Series Switching',
-      'Mist AI Automated Wireless & Wired Assurance',
-      'Contrail Networking & Cloud Microsegmentation',
-      'MPLS / SRv6 WAN Core Transport'
-    ],
-    dayToDayScope: [
-      'Junos commit check & policy statement updates',
-      'Mist AI SLA anomaly tracking & AP channel optimization',
-      'WAN circuit latency & packet loss troubleshooting'
-    ],
-    troubleshootingSLA: '15-Minute SLA for WAN Circuit & Core Switch Drops',
-    socSupportTier: '24/7 NOC Tier 1-3 Support & Carrier Escalation',
-    colorGrad: 'from-emerald-600 to-teal-500'
-  }
-];
+import { 
+  Cloud, 
+  ShieldAlert, 
+  Laptop, 
+  Network, 
+  Database, 
+  Key, 
+  Smartphone,
+  CheckCircle,
+  ExternalLink
+} from 'lucide-react';
 
 interface ToolShowcaseProps {
   onOpenModal: () => void;
 }
 
 export default function ToolShowcase({ onOpenModal }: ToolShowcaseProps) {
-  const [activeCategory, setActiveCategory] = useState<string>('ALL');
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [selectedTool, setSelectedTool] = useState<ToolItem | null>(null);
+  const [activeTab, setActiveTab] = useState('all');
 
-  const filteredTools = TOOLS_DATA.filter((tool) => {
-    const matchesCategory = activeCategory === 'ALL' || tool.category === activeCategory;
-    const matchesSearch =
-      tool.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tool.tagline.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tool.capabilities.some((c) => c.toLowerCase().includes(searchQuery.toLowerCase()));
-    return matchesCategory && matchesSearch;
-  });
+  const categories = [
+    { id: 'all', name: 'All Technologies' },
+    { id: 'sase', name: 'SASE & Cloud Perimeter' },
+    { id: 'firewall', name: 'NGFW & Perimeter' },
+    { id: 'endpoint', name: 'Endpoint & XDR' },
+    { id: 'network', name: 'Networking & SD-WAN' },
+    { id: 'siem', name: 'SIEM & SOC' },
+    { id: 'iam', name: 'IAM, PAM & MDM' },
+  ];
+
+  const tools = [
+    // SASE
+    {
+      category: 'sase',
+      name: 'Netskope',
+      role: 'Cloud Security / SASE',
+      specialty: 'CASB, Next-Gen SWG, Private Access (ZTNA), DLP & Cloud Threat Protection',
+      services: ['Full Greenfield Rollout', 'ZTNA Micro-Segmentation', 'Inline DLP Fine-Tuning', '24x7 Policy Admin'],
+      badge: 'Certified Partner Specialist'
+    },
+    {
+      category: 'sase',
+      name: 'Zscaler',
+      role: 'Internet & Private Access',
+      specialty: 'Zscaler Internet Access (ZIA), ZPA, ZDX digital experience & SSL Inspection at scale',
+      services: ['Client Connector Deployment', 'Bypass & PAC File Optimization', 'SSL Interception Tuning', 'TAC L3 Escalations'],
+      badge: 'Certified Zscaler Engineers'
+    },
+    {
+      category: 'sase',
+      name: 'Palo Alto Prisma Access',
+      role: 'Unified Cloud Security',
+      specialty: 'GlobalProtect, Cloud SWG, Autonomous Digital Experience Management (ADEM)',
+      services: ['Prisma SD-WAN Integration', 'Multi-tenant Onboarding', 'Active Directory Sync', 'Day-2 Operations'],
+      badge: 'Palo Alto Certified'
+    },
+    {
+      category: 'sase',
+      name: 'Cisco Umbrella & Duo',
+      role: 'Secure Internet Gateway & MFA',
+      specialty: 'DNS layer security, Cloud Delivery Firewall (CDFW), Zero Trust Identity verification',
+      services: ['DNS Protection Rollout', 'Duo SSO/MFA Architecture', 'Roaming Client Fleet Mgmt', 'Branch Site Linking'],
+      badge: 'Cisco Premier Support'
+    },
+
+    // Firewalls
+    {
+      category: 'firewall',
+      name: 'Palo Alto Networks',
+      role: 'Next-Gen Firewall & Panorama',
+      specialty: 'PA-Series Hardware, VM-Series, App-ID, Threat Prevention, WildFire, Panorama CMS',
+      services: ['Rule-Base Hygiene & Optimizing', 'HA Active/Passive Clustering', 'Decryption Sizing & Tuning', 'OS Upgrade Automation'],
+      badge: 'PCNSE / PCNSA Certified'
+    },
+    {
+      category: 'firewall',
+      name: 'Fortinet FortiGate',
+      role: 'Security Fabric & NGFW',
+      specialty: 'FortiOS, FortiManager, FortiAnalyzer, SD-WAN Orchestration, IPSec VPN Meshing',
+      services: ['Secure SD-WAN Cutover', 'FortiManager Template Design', 'UTM Inspection Profiles', 'ASIC Performance Tuning'],
+      badge: 'Fortinet NSE 4 - 8 Certified'
+    },
+    {
+      category: 'firewall',
+      name: 'Check Point Quantum',
+      role: 'Enterprise Network Security',
+      specialty: 'Maestro Hyperscale, SmartConsole, ThreatCloud AI, SandBlast zero-day prevention',
+      services: ['ClusterXL Architecture', 'SmartCenter Policy Push', 'SecureXL Hardware Tuning', 'Disaster Recovery Warm-Standby'],
+      badge: 'CCSA / CCSE Certified'
+    },
+
+    // Endpoint
+    {
+      category: 'endpoint',
+      name: 'CrowdStrike Falcon',
+      role: 'Cloud Native Endpoint & XDR',
+      specialty: 'Falcon Insight EDR, Falcon Prevent NGAV, OverWatch Threat Hunting, Falcon Identity',
+      services: ['Sensor Fleet Automation', 'Host Isolation Playbooks', 'Custom IOA & IOC Rules', 'Ransomware Containment'],
+      badge: 'CrowdStrike Certified'
+    },
+    {
+      category: 'endpoint',
+      name: 'Trellix (McAfee + FireEye)',
+      role: 'Endpoint & Extended Detection',
+      specialty: 'ePO (ePolicy Orchestrator), Trellix Endpoint Security (ENS), EDR & Network Forensics',
+      services: ['ePO Server Administration', 'Exploit Prevention Rules', 'Migration to SaaS ePO', 'Incident Triage'],
+      badge: 'Trellix Specialist Pod'
+    },
+    {
+      category: 'endpoint',
+      name: 'Trend Micro Vision One',
+      role: 'XDR & Hybrid Cloud Security',
+      specialty: 'Apex One, Deep Security for Workloads, Cloud One, Email Security',
+      services: ['Multi-Vector Threat Triage', 'Agentless AWS/Azure Protection', 'Server Vulnerability Shielding', 'EDR Response'],
+      badge: 'Certified Trend Engineers'
+    },
+    {
+      category: 'endpoint',
+      name: 'SentinelOne Singularity',
+      role: 'Autonomous Endpoint Security',
+      specialty: 'Complete EDR/XDR, ActiveEDR, Automated Rollback for Ransomware, Binary Vault',
+      services: ['Enterprise Policy Baselining', 'Ransomware Reversal Automation', 'Rogue Device Discovery', 'SOC Alert Tuning'],
+      badge: 'SentinelOne Specialist'
+    },
+
+    // Networking
+    {
+      category: 'network',
+      name: 'Cisco Enterprise & Meraki',
+      role: 'Core Routing, Switching & Cloud Mgmt',
+      specialty: 'Catalyst 9000, Nexus Data Center, Meraki MX/MS/MR, DNA Center, Cisco SD-WAN (Viptela)',
+      services: ['Core/Spine-Leaf Architecture', 'BGP & MPLS Routing Tuning', 'Zero-Touch Provisioning', 'Firmware Compliance'],
+      badge: 'CCNA / CCNP / CCIE'
+    },
+    {
+      category: 'network',
+      name: 'Arista Networks',
+      role: 'Cloud Data Center Networking',
+      specialty: 'EOS, CloudVision (CVP), 7000-series switches, VXLAN EVPN fabrics, Zero-Touch Provisioning',
+      services: ['EVPN-VXLAN Spine-Leaf Fabric', 'Telemetry & Flow Monitoring', 'Automated Change Control', 'Leaf Switch Expansion'],
+      badge: 'Arista Certified Engineers'
+    },
+    {
+      category: 'network',
+      name: 'Juniper Networks',
+      role: 'Enterprise Routing & AI-Driven Mist',
+      specialty: 'Junos OS, MX Edge Routers, EX/QFX Switches, Mist AI Wireless & SD-WAN',
+      services: ['Junos Route Engine Tuning', 'Mist AI Wireless Optimization', 'Branch Virtual Chassis Setup', 'NOC 24x7 Monitoring'],
+      badge: 'JNCIP / JNCIA Certified'
+    },
+
+    // SIEM & SOC
+    {
+      category: 'siem',
+      name: 'Microsoft Sentinel',
+      role: 'Cloud-Native SIEM & SOAR',
+      specialty: 'KQL Analytics Rules, Data Connectors (M365, Azure, AWS), Automation Playbooks',
+      services: ['Log Ingestion Optimization', 'Custom KQL Detection Rules', 'Logic Apps SOAR Response', 'Incident Investigation'],
+      badge: 'Microsoft Security Certified'
+    },
+    {
+      category: 'siem',
+      name: 'Splunk Enterprise Security',
+      role: 'SIEM & Security Analytics',
+      specialty: 'Splunk ES, Correlation Searches, Heavy Forwarders, Data Models, Notable Events',
+      services: ['Data Onboarding & Parsing', 'CIM Compliance Mapping', 'SOC Dashboard Customization', 'Index Lifecycle Mgmt'],
+      badge: 'Splunk Certified Architect'
+    },
+    {
+      category: 'siem',
+      name: 'IBM QRadar & Cortex XSIAM',
+      role: 'AI-Driven SOC & SIEM',
+      specialty: 'QRadar SIEM/QFlow, Palo Alto Cortex XSIAM autonomous SOC platform',
+      services: ['Log Source Integration', 'Offense Tuning & False-Positive Cut', 'Custom DSM Development', 'SLA Response Tracking'],
+      badge: 'Enterprise SIEM Specialist'
+    },
+
+    // IAM, PAM & MDM
+    {
+      category: 'iam',
+      name: 'CyberArk & SailPoint',
+      role: 'Privileged Access & Identity Governance',
+      specialty: 'CyberArk EPV, CPM, PVWA, PSM, Conjur, SailPoint IdentityIQ & Identity Security Cloud',
+      services: ['Privileged Account Discovery', 'Password Vaulting & Safe RBAC', 'Session Recording & Audit', 'Access Certifications'],
+      badge: 'Certified Identity Architects'
+    },
+    {
+      category: 'iam',
+      name: 'Scalefusion & 42Gears',
+      role: 'Unified Endpoint Management (UEM/MDM)',
+      specialty: 'Mobile Device Management for iOS, Android, Windows & Rugged Devices, Kiosk Lockdowns',
+      services: ['Zero-Touch Enrollment', 'Application Whitelisting', 'Remote Wipe & Geofencing', 'OS Patch Compliance'],
+      badge: 'MDM Deployment Specialist'
+    },
+    {
+      category: 'iam',
+      name: 'ManageEngine & Entra ID',
+      role: 'Directory Services & Endpoint Central',
+      specialty: 'Microsoft Entra ID (Azure AD), Conditional Access, ManageEngine Endpoint Central & PAM360',
+      services: ['Conditional Access Policies', 'Automated Patch Management', 'Asset Discovery & Compliance', 'Least-Privilege Audits'],
+      badge: 'Enterprise IAM Specialist'
+    }
+  ];
+
+  const filteredTools = activeTab === 'all' 
+    ? tools 
+    : tools.filter(t => t.category === activeTab);
 
   return (
-    <section id="tools" className="py-20 md:py-28 relative bg-[var(--bg-primary)]">
+    <section id="technologies" className="py-24 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Title */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-xs font-mono uppercase tracking-wider font-semibold">
-            <Cpu className="w-4 h-4" />
-            Enterprise Cyber & Networking Ecosystem
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-safety text-xs font-semibold uppercase tracking-wider mb-4">
+              Technology Stack & OEMs
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Enterprise Technology Ecosystem
+            </h2>
+            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
+              We do not resell products as a passive broker. We architect, implement, configure, and operate them 
+              with certified in-house subject matter experts.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[var(--text-main)]">
-            Product & Vendor <span className="text-cyan-400">Expertise</span>
-          </h2>
-          <p className="text-base sm:text-lg text-[var(--text-muted)]">
-            We provide full-lifecycle implementation, day-to-day configuration tuning, 15-minute SLA troubleshooting, and 24/7 NOC & SOC operations across <strong className="text-[var(--text-main)]">SASE</strong>, <strong className="text-[var(--text-main)]">Endpoint Security</strong>, <strong className="text-[var(--text-main)]">Firewalls</strong>, and <strong className="text-[var(--text-main)]">Enterprise Networking</strong>.
-          </p>
+
+          <button
+            onClick={onOpenModal}
+            className="self-start md:self-auto px-5 py-2.5 rounded-lg text-xs font-bold bg-[#FF5A1F] text-white hover:bg-[#E04810] transition-colors shrink-0"
+          >
+            Request OEM Specialist
+          </button>
         </div>
 
-        {/* Filters & Search Header */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 p-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-secondary)]">
-          {/* Category Tabs */}
-          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
-            {['ALL', 'SASE', 'Endpoint Security', 'Firewall', 'Networking & NOC'].map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                  activeCategory === cat
-                    ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-black shadow-glow-cyan'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--bg-card)]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          {/* Search Box */}
-          <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search tools (e.g. Netskope, Cisco, Crowdstrike)..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-xs sm:text-sm text-[var(--text-main)] focus:outline-none focus:border-cyan-400 transition-colors"
-            />
-          </div>
+        {/* Filter Tabs */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
+          {categories.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all border ${
+                activeTab === tab.id
+                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 border-transparent shadow-sm'
+                  : 'bg-[var(--bg-secondary)] text-slate-600 dark:text-slate-300 border-[var(--border-color)] hover:border-slate-400'
+              }`}
+            >
+              {tab.name}
+            </button>
+          ))}
         </div>
 
         {/* Tools Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredTools.map((tool) => (
+          {filteredTools.map((tool, index) => (
             <div
-              key={tool.id}
-              onClick={() => setSelectedTool(tool)}
-              className="group p-6 rounded-2xl border border-[var(--border-color)] bg-[var(--glass-bg)] backdrop-blur-md hover:border-cyan-400/60 hover:shadow-glow-cyan transition-all duration-300 cursor-pointer flex flex-col justify-between"
+              key={index}
+              className="enterprise-card rounded-xl p-6 flex flex-col justify-between"
             >
               <div>
-                {/* Category & Badge */}
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-cyan-400/10 text-cyan-400 border border-cyan-400/30">
-                    {tool.category}
-                  </span>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    Managed L1-L3
+                <div className="flex items-start justify-between gap-4 mb-4">
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      {tool.name}
+                    </h3>
+                    <span className="text-xs font-semibold text-[#FF5A1F]">
+                      {tool.role}
+                    </span>
+                  </div>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-[var(--border-color)] text-slate-600 dark:text-slate-400">
+                    {tool.badge}
                   </span>
                 </div>
 
-                {/* Tool Title & Tagline */}
-                <h3 className="text-xl font-extrabold text-[var(--text-main)] group-hover:text-cyan-400 transition-colors mb-1">
-                  {tool.name}
-                </h3>
-                <p className="text-xs text-[var(--text-muted)] font-medium mb-4 line-clamp-2">
-                  {tool.tagline}
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                  {tool.specialty}
                 </p>
 
-                {/* Capabilities Chips */}
-                <div className="space-y-2 mb-6">
-                  {tool.capabilities.slice(0, 3).map((cap, i) => (
-                    <div key={i} className="flex items-start gap-2 text-xs text-[var(--text-muted)]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                      <span className="line-clamp-1">{cap}</span>
+                <div className="space-y-1.5 pt-4 border-t border-[var(--border-color)]">
+                  <div className="text-[11px] font-mono font-semibold uppercase text-slate-500 mb-2">
+                    Delivered Capabilities:
+                  </div>
+                  {tool.services.map((srv, sIdx) => (
+                    <div key={sIdx} className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
+                      <CheckCircle className="w-3.5 h-3.5 text-[#FF5A1F] shrink-0" />
+                      <span>{srv}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Bottom Card Footer */}
-              <div className="pt-4 border-t border-[var(--border-color)] flex items-center justify-between">
-                <span className="text-[11px] font-mono text-[var(--text-muted)] flex items-center gap-1">
-                  <Activity className="w-3.5 h-3.5 text-emerald-400" />
-                  15-Min L3 SLA
-                </span>
-                <span className="text-xs font-bold text-cyan-400 group-hover:translate-x-1 transition-transform flex items-center gap-1">
-                  Details & Lending
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
+              <div className="pt-5 mt-5 border-t border-[var(--border-color)] flex items-center justify-between">
+                <span className="text-[11px] text-slate-500 font-medium">Ready for deployment</span>
+                <button
+                  onClick={onOpenModal}
+                  className="text-xs font-semibold text-slate-900 dark:text-white hover:text-[#FF5A1F] dark:hover:text-[#FF5A1F] flex items-center gap-1 transition-colors"
+                >
+                  <span>Lend Engineer</span>
+                  <ExternalLink className="w-3 h-3" />
+                </button>
               </div>
             </div>
           ))}
         </div>
-
-        {/* Modal for Tool Deep-Dive */}
-        {selectedTool && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
-            <div className="w-full max-w-2xl bg-[var(--bg-card)] border border-cyan-400/40 rounded-3xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto space-y-6 shadow-2xl relative">
-              <button
-                onClick={() => setSelectedTool(null)}
-                className="absolute top-6 right-6 p-2 text-[var(--text-muted)] hover:text-white rounded-lg border border-[var(--border-color)]"
-              >
-                ✕
-              </button>
-
-              <div className="flex items-center gap-3">
-                <span className="px-3 py-1 rounded bg-cyan-400/10 text-cyan-400 border border-cyan-400/30 text-xs font-mono font-bold">
-                  {selectedTool.category}
-                </span>
-                <span className="text-xs text-emerald-400 font-mono font-bold">
-                  ● Certified Engineers Available
-                </span>
-              </div>
-
-              <div>
-                <h3 className="text-3xl font-black text-[var(--text-main)]">{selectedTool.name}</h3>
-                <p className="text-sm text-[var(--text-muted)] mt-1">{selectedTool.tagline}</p>
-              </div>
-
-              <div className="space-y-4">
-                <h4 className="text-sm font-bold uppercase tracking-wider text-cyan-400 font-mono">
-                  Key Capabilities & Architecture Scope
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {selectedTool.capabilities.map((cap, idx) => (
-                    <div key={idx} className="p-2.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-secondary)] text-xs text-[var(--text-main)] flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                      {cap}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                <h4 className="text-sm font-bold uppercase tracking-wider text-cyan-400 font-mono">
-                  Day-to-Day Operations & Management Scope
-                </h4>
-                <ul className="space-y-2">
-                  {selectedTool.dayToDayScope.map((scope, idx) => (
-                    <li key={idx} className="text-xs text-[var(--text-muted)] flex items-start gap-2">
-                      <Wrench className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                      {scope}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="p-4 rounded-xl border border-cyan-500/30 bg-cyan-500/10 space-y-2">
-                <div className="text-xs font-bold text-cyan-400 font-mono uppercase">
-                  SLA & NOC/SOC Coverage
-                </div>
-                <div className="text-xs text-[var(--text-main)] font-semibold">
-                  • Troubleshooting SLA: <span className="text-emerald-400">{selectedTool.troubleshootingSLA}</span>
-                </div>
-                <div className="text-xs text-[var(--text-main)] font-semibold">
-                  • NOC/SOC Integration: <span className="text-cyan-400">{selectedTool.socSupportTier}</span>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-[var(--border-color)]">
-                <button
-                  onClick={() => {
-                    setSelectedTool(null);
-                    onOpenModal();
-                  }}
-                  className="flex-1 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-black font-extrabold text-sm text-center"
-                >
-                  Lend Resource for {selectedTool.name}
-                </button>
-                <button
-                  onClick={() => setSelectedTool(null)}
-                  className="px-6 py-3 rounded-xl border border-[var(--border-color)] text-[var(--text-muted)] text-sm font-bold"
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
 
       </div>
     </section>

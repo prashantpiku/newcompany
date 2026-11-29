@@ -1,96 +1,96 @@
-'use client';
-
 import React from 'react';
-import { Shield, Lock, CheckCircle2, Award, Mail, Phone, MapPin } from 'lucide-react';
+import { Shield, ArrowUpRight, Mail, Phone, MapPin } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-[var(--bg-secondary)] border-t border-[var(--border-color)] text-[var(--text-muted)] text-xs pt-16 pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+    <footer className="bg-slate-950 text-slate-400 text-xs border-t border-slate-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           
-          {/* Brand Col */}
+          {/* Brand info */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 p-[2px]">
-                <div className="w-full h-full bg-[#070B12] rounded-[10px] flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-cyan-400" />
-                </div>
+              <div className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-white">
+                <Shield className="w-4 h-4 text-[#FF5A1F]" />
               </div>
-              <span className="text-2xl font-black text-[var(--text-main)] font-mono tracking-wider">
-                RYMA<span className="text-cyan-400 text-xs">CYBER</span>
+              <span className="text-xl font-bold tracking-tight text-white flex items-center gap-1.5">
+                RYMA
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]"></span>
               </span>
             </div>
 
-            <p className="text-xs text-[var(--text-muted)] leading-relaxed max-w-sm">
-              RYMA is the leading enterprise cybersecurity platform for <strong className="text-[var(--text-main)]">On-Demand Resource Lending</strong>, turnkey implementation, day-to-day management, 15-minute troubleshooting, and 24/7 Managed SOC (Level 1 to Level 3) across SASE, Endpoint, and Firewalls.
+            <p className="text-slate-400 leading-relaxed max-w-sm">
+              Pure-play cybersecurity infrastructure engineering, turnkey OEM implementation, 
+              regulatory compliance advisory, and 24×7 NOC/SOC managed operations.
             </p>
 
-            <div className="flex items-center gap-3 pt-2">
-              <span className="px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 text-[10px] font-mono font-bold">
-                ISO 27001 Certified
-              </span>
-              <span className="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] font-mono font-bold">
-                SOC 2 Type II
-              </span>
-              <span className="px-2.5 py-1 rounded bg-purple-500/10 text-purple-400 border border-purple-500/30 text-[10px] font-mono font-bold">
-                HIPAA Compliant
-              </span>
+            <div className="space-y-2 pt-2 text-slate-300">
+              <div className="flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-[#FF5A1F]" />
+                <span>architects@ryma-defense.com</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone className="w-3.5 h-3.5 text-[#FF5A1F]" />
+                <span>+91 (0) 11 4050 9000</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <MapPin className="w-3.5 h-3.5 text-[#FF5A1F]" />
+                <span>Cyber Defense Operations Center, New Delhi & Bangalore, India</span>
+              </div>
             </div>
           </div>
 
-          {/* SASE Ecosystem */}
+          {/* Solutions */}
           <div className="space-y-3">
-            <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-[var(--text-main)]">
-              SASE Platforms
-            </h4>
+            <h4 className="text-white font-bold text-sm tracking-wide">Technology Pillars</h4>
             <ul className="space-y-2">
-              <li><a href="#tools" className="hover:text-cyan-400 transition-colors">Netskope Management</a></li>
-              <li><a href="#tools" className="hover:text-cyan-400 transition-colors">Zscaler ZIA & ZPA</a></li>
-              <li><a href="#tools" className="hover:text-cyan-400 transition-colors">Prisma Access SASE</a></li>
-              <li><a href="#tools" className="hover:text-cyan-400 transition-colors">CASB & Cloud DLP</a></li>
-              <li><a href="#tools" className="hover:text-cyan-400 transition-colors">ZTNA 2.0 Deployment</a></li>
+              <li><a href="#technologies" className="hover:text-white transition-colors">SASE & SSE (Netskope, Zscaler)</a></li>
+              <li><a href="#technologies" className="hover:text-white transition-colors">Next-Gen Firewalls (Palo Alto, Fortinet)</a></li>
+              <li><a href="#technologies" className="hover:text-white transition-colors">Endpoint & XDR (CrowdStrike, Trellix)</a></li>
+              <li><a href="#technologies" className="hover:text-white transition-colors">Network Fabrics (Cisco, Arista, Juniper)</a></li>
+              <li><a href="#technologies" className="hover:text-white transition-colors">SIEM & SOC (Sentinel, Splunk)</a></li>
+              <li><a href="#technologies" className="hover:text-white transition-colors">MDM & IAM (Scalefusion, CyberArk)</a></li>
             </ul>
           </div>
 
-          {/* Endpoint & Firewall */}
+          {/* Services */}
           <div className="space-y-3">
-            <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-[var(--text-main)]">
-              Endpoint & Firewalls
-            </h4>
+            <h4 className="text-white font-bold text-sm tracking-wide">Delivery Models</h4>
             <ul className="space-y-2">
-              <li><a href="#tools" className="hover:text-cyan-400 transition-colors">CrowdStrike Falcon XDR</a></li>
-              <li><a href="#tools" className="hover:text-cyan-400 transition-colors">Trellix ENS & ePO</a></li>
-              <li><a href="#tools" className="hover:text-cyan-400 transition-colors">Trend Micro Apex One</a></li>
-              <li><a href="#tools" className="hover:text-cyan-400 transition-colors">Palo Alto Networks NGFW</a></li>
-              <li><a href="#tools" className="hover:text-cyan-400 transition-colors">CheckPoint Quantum</a></li>
-              <li><a href="#tools" className="hover:text-cyan-400 transition-colors">Fortinet FortiGate</a></li>
+              <li><a href="#services" className="hover:text-white transition-colors">Turnkey Implementation & Cutover</a></li>
+              <li><a href="#services" className="hover:text-white transition-colors">Day-to-Day Operations & Tuning</a></li>
+              <li><a href="#soc" className="hover:text-white transition-colors">24×7 Managed SOC (Tier 1 to 3)</a></li>
+              <li><a href="#lending" className="hover:text-white transition-colors">Certified Engineer Co-Sourcing</a></li>
+              <li><a href="#calculator" className="hover:text-white transition-colors">OpEx Savings Calculator</a></li>
+              <li><a href="#services" className="hover:text-white transition-colors">P1 Incident War-Rooms</a></li>
             </ul>
           </div>
 
-          {/* Services & SOC Tiers */}
+          {/* Governance & Compliance */}
           <div className="space-y-3">
-            <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-[var(--text-main)]">
-              Services & SOC
-            </h4>
+            <h4 className="text-white font-bold text-sm tracking-wide">Compliance & Audits</h4>
             <ul className="space-y-2">
-              <li><a href="#why-lend" className="hover:text-cyan-400 transition-colors">Resource Lending vs Hire</a></li>
-              <li><a href="#soc-matrix" className="hover:text-cyan-400 transition-colors">Level 1 SOC Alert Triage</a></li>
-              <li><a href="#soc-matrix" className="hover:text-cyan-400 transition-colors">Level 2 Incident Response</a></li>
-              <li><a href="#soc-matrix" className="hover:text-cyan-400 transition-colors">Level 3 Threat Hunting</a></li>
-              <li><a href="#troubleshooting" className="hover:text-cyan-400 transition-colors">15-Min SLA Troubleshooting</a></li>
+              <li><a href="#compliance" className="hover:text-white transition-colors">ISO 27001:2022 Certification</a></li>
+              <li><a href="#compliance" className="hover:text-white transition-colors">SOC 2 Type I / Type II Audits</a></li>
+              <li><a href="#compliance" className="hover:text-white transition-colors">India DPDP Act & EU GDPR</a></li>
+              <li><a href="#compliance" className="hover:text-white transition-colors">RBI & SEBI Cyber Directives</a></li>
+              <li><a href="#compliance" className="hover:text-white transition-colors">NIST CSF & CIS Controls</a></li>
+              <li><a href="#compliance" className="hover:text-white transition-colors">PCI DSS 4.0 Assessment</a></li>
             </ul>
           </div>
 
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-[var(--border-color)] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© {new Date().getFullYear()} RYMA Cybersecurity Solutions. All rights reserved.</p>
-          <div className="flex items-center gap-6 font-mono text-[11px]">
-            <a href="#" className="hover:text-cyan-400">Privacy Policy</a>
-            <a href="#" className="hover:text-cyan-400">Terms of Service</a>
-            <a href="#" className="hover:text-cyan-400">SLA Agreement</a>
+        {/* Bottom bar */}
+        <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+          <div>
+            &copy; {new Date().getFullYear()} RYMA Cyber Defense Technologies. All rights reserved.
+          </div>
+          <div className="flex items-center gap-6">
+            <a href="#" className="hover:text-slate-400">Privacy Policy</a>
+            <a href="#" className="hover:text-slate-400">Security Disclosures</a>
+            <a href="#" className="hover:text-slate-400">Responsible Vulnerability Policy</a>
+            <a href="#" className="hover:text-slate-400">Terms of Engagement</a>
           </div>
         </div>
       </div>

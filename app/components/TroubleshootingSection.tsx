@@ -1,147 +1,124 @@
 'use client';
 
-import React, { useState } from 'react';
-import { ShieldAlert, AlertTriangle, CheckCircle2, Clock, Headphones, Zap, ArrowRight, Activity, Wrench } from 'lucide-react';
+import React from 'react';
+import { 
+  Wrench, 
+  AlertTriangle, 
+  Network, 
+  ShieldX, 
+  Workflow, 
+  Clock, 
+  ArrowRight,
+  LifeBuoy
+} from 'lucide-react';
 
-interface TroubleshootingProps {
+interface TroubleshootingSectionProps {
   onOpenModal: () => void;
 }
 
-export default function TroubleshootingSection({ onOpenModal }: TroubleshootingProps) {
-  const [selectedIssueCategory, setSelectedIssueCategory] = useState<string>('SASE');
-
-  const troubleshootingCases = [
+export default function TroubleshootingSection({ onOpenModal }: TroubleshootingSectionProps) {
+  const commonEscalations = [
     {
-      category: 'SASE',
-      tool: 'Netskope & Zscaler',
-      issue: 'User Traffic Steering Drops & ZPA Connector Failure',
-      solution: 'Immediate L3 diagnostic of client steering tunnel, GRE/IPSec dead peer detection, and App Connector microsegmentation repair.',
-      sla: '15 Mins'
+      title: 'SASE & ZTNA Traffic Anomalies',
+      problem: 'Intermittent application disconnects, PAC file routing conflicts, and user latency via cloud security brokers.',
+      resolution: 'Deep packet triage, SSL inspection bypass tuning, and MTU/MSS clamping adjustments across global POPs.',
+      oem: 'Netskope • Zscaler • Prisma Access'
     },
     {
-      category: 'SASE',
-      tool: 'Prisma Access',
-      issue: 'GlobalProtect VPN Authentication & Panorama Sync Break',
-      solution: 'Panorama config push repair, SAML identity token re-binding, and Gateway cluster health recovery.',
-      sla: '15 Mins'
+      title: 'Next-Gen Firewall Cluster Failover Drops',
+      problem: 'State table desynchronization during HA active/passive cutover, dropped VoIP sessions, and asymmetric routing.',
+      resolution: 'Heartbeat link tuning, session synchronization verification, and Gratuitous ARP parameter optimization.',
+      oem: 'Palo Alto Panorama • FortiGate • Check Point'
     },
     {
-      category: 'Endpoint Security',
-      tool: 'CrowdStrike Falcon',
-      issue: 'Sensor False-Positive App Block & Real-Time Isolation Trigger',
-      solution: 'Emergency Real-Time Response (RTR) intervention, hash whitelisting, and prevention policy override.',
-      sla: '10 Mins'
+      title: 'Endpoint Sensor Fleet Blindspots',
+      problem: 'Sensor version conflicts with OS patches, kernel panics on legacy servers, and uncontrolled bandwidth ingestion.',
+      resolution: 'Canary rollout automation, memory dump analysis, and IOA/IOC exclusion baselining without lowering security posture.',
+      oem: 'CrowdStrike Falcon • Trellix ENS • Trend Micro'
     },
     {
-      category: 'Endpoint Security',
-      tool: 'Trellix & Trend Micro',
-      issue: 'ePO Server Agent Desync & Apex Central Update Lock',
-      solution: 'Agent GUID re-generation, repository mirror fix, and driver conflict resolution.',
-      sla: '20 Mins'
-    },
-    {
-      category: 'Firewall',
-      tool: 'Palo Alto & CheckPoint',
-      issue: 'High Availability (HA) Cluster Split-Brain & Session Drop',
-      solution: 'HA heartbeat cable verification, sync link state repair, and session table force-resync.',
-      sla: '15 Mins'
-    },
-    {
-      category: 'Firewall',
-      tool: 'Fortinet FortiGate',
-      issue: 'SD-WAN SLA Link Flapping & BGP Route Flap',
-      solution: 'Performance SLA threshold recalibration, BGP hold timer adjustment, and ASIC offload check.',
-      sla: '15 Mins'
+      title: 'BGP Route Flapping & SD-WAN Brownouts',
+      problem: 'Flapping IPSec tunnels over dual ISP uplinks, degraded QoS for real-time video, and route loops.',
+      resolution: 'BGP timer tuning (Hold Time / Keepalive), SLA jitter path-selection re-weighting, and prefix-list cleanup.',
+      oem: 'Cisco Viptela • Arista CloudVision • Juniper Mist'
     }
   ];
 
   return (
-    <section id="troubleshooting" className="py-20 md:py-28 relative bg-[var(--bg-secondary)] border-t border-[var(--border-color)]">
+    <section className="py-24 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-red-500/30 bg-red-500/10 text-red-400 text-xs font-mono uppercase tracking-wider font-semibold">
-            <ShieldAlert className="w-4 h-4" />
-            Post-Implementation Support
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[var(--text-main)]">
-            Any Level Troubleshooting <br />
-            <span className="text-red-400">Post-Implementation</span>
-          </h2>
-          <p className="text-base sm:text-lg text-[var(--text-muted)]">
-            When security tools break down or cause production outages, internal teams often spend days stuck in vendor support queues. RYMA's certified engineers resolve incidents in minutes.
-          </p>
-        </div>
-
-        {/* Category Tabs */}
-        <div className="flex justify-center gap-3 mb-10">
-          {['SASE', 'Endpoint Security', 'Firewall'].map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedIssueCategory(cat)}
-              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                selectedIssueCategory === cat
-                  ? 'bg-red-500 text-white shadow-lg shadow-red-500/20'
-                  : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:text-[var(--text-main)]'
-              }`}
-            >
-              {cat} Incidents
-            </button>
-          ))}
-        </div>
-
-        {/* Issue Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          {troubleshootingCases
-            .filter((item) => item.category === selectedIssueCategory)
-            .map((item, idx) => (
-              <div
-                key={idx}
-                className="p-6 rounded-2xl border border-red-500/20 bg-[var(--glass-bg)] backdrop-blur-md space-y-4 hover:border-red-500/50 transition-colors"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-red-400 bg-red-500/10 px-2.5 py-1 rounded border border-red-500/20">
-                    {item.tool}
-                  </span>
-                  <span className="text-xs font-mono font-bold text-emerald-400 flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5" />
-                    SLA: {item.sla}
-                  </span>
-                </div>
-
-                <div>
-                  <h4 className="text-lg font-bold text-[var(--text-main)] flex items-center gap-2">
-                    <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" />
-                    {item.issue}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-2 leading-relaxed">
-                    <strong className="text-[var(--text-main)] font-semibold">RYMA Resolution: </strong>
-                    {item.solution}
-                  </p>
-                </div>
-              </div>
-            ))}
-        </div>
-
-        {/* Emergency Callout Box */}
-        <div className="p-8 rounded-3xl border border-cyan-500/30 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-emerald-500/10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 text-center md:text-left">
-            <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-main)]">
-              Facing an Active Security Tool Outage Right Now?
-            </h3>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-              Dispatch an L3 certified Palo Alto, Netskope, Crowdstrike, or Zscaler engineer to your war room in under 15 minutes.
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-safety text-xs font-semibold uppercase tracking-wider mb-4">
+              Critical Engineering Support
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Post-Implementation Troubleshooting & P1 War-Rooms
+            </h2>
+            <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
+              When standard vendor documentation falls short during live enterprise outages, our seasoned Level 3 engineers 
+              step in to isolate, debug, and remediate the issue alongside your OEM support contracts.
             </p>
           </div>
 
-          <button
-            onClick={onOpenModal}
-            className="px-8 py-4 rounded-xl bg-red-500 text-white font-extrabold text-sm shrink-0 hover:bg-red-600 shadow-lg shadow-red-500/30 hover:scale-105 transition-all flex items-center gap-2"
-          >
-            <Zap className="w-4 h-4" />
-            Dispatch Emergency L3 Engineer
-          </button>
+          <div className="flex items-center gap-2 self-start md:self-auto">
+            <span className="p-2 rounded-lg bg-orange-50 text-[#FF5A1F] dark:bg-orange-950/30 border border-orange-200 dark:border-orange-800">
+              <LifeBuoy className="w-5 h-5" />
+            </span>
+            <div className="text-xs">
+              <div className="font-bold text-slate-900 dark:text-white">Emergency TAC Escalation</div>
+              <div className="text-slate-500">24×7 Escalation Desk</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Escalation Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {commonEscalations.map((item, idx) => (
+            <div
+              key={idx}
+              className="enterprise-card rounded-xl p-7 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-[11px] font-mono font-semibold text-[#FF5A1F] uppercase tracking-wider">
+                    {item.oem}
+                  </span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                    SLA ESCALATION
+                  </span>
+                </div>
+
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
+                  {item.title}
+                </h3>
+
+                <div className="space-y-3 text-xs mb-6">
+                  <div className="p-3 rounded bg-red-50/70 dark:bg-red-950/20 border border-red-200/50 dark:border-red-900/30 text-slate-700 dark:text-slate-300">
+                    <span className="font-bold text-red-600 dark:text-red-400 block mb-1">Issue Symptom:</span>
+                    {item.problem}
+                  </div>
+                  <div className="p-3 rounded bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/50 dark:border-emerald-900/30 text-slate-700 dark:text-slate-300">
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">RYMA Engineering Resolution:</span>
+                    {item.resolution}
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-[var(--border-color)] flex items-center justify-between">
+                <span className="text-xs text-slate-500">Root-Cause Analysis (RCA) delivered with every fix</span>
+                <button
+                  onClick={onOpenModal}
+                  className="text-xs font-bold text-[#FF5A1F] hover:text-[#E04810] flex items-center gap-1 transition-colors"
+                >
+                  <span>Engage Level 3 Support</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
 
       </div>

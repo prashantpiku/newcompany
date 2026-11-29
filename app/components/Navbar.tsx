@@ -91,6 +91,12 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
               <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
               <span>info@ryma.co.in</span>
             </a>
+            <a
+              href="tel:+917678369293"
+              className="text-xs font-mono text-[#8CA395] hover:text-[#E6CA85] transition-colors"
+            >
+              +91 7678369293
+            </a>
             <button
               onClick={onOpenModal}
               className="px-5 py-2.5 rounded-lg text-xs font-mono font-bold tracking-wider uppercase bg-gradient-to-r from-[#C5A059] via-[#E6CA85] to-[#C5A059] text-[#040A07] hover:brightness-110 transition-all shadow-md flex items-center gap-2"

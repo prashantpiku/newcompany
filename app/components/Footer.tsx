@@ -45,13 +45,13 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-[#C5A059]" />
-                <span>+91 98765 43210</span>
+                <a href="tel:+917678369293" className="hover:text-[#E6CA85] transition-colors">+91 7678369293</a>
               </div>
               <div className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-[#C5A059] shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
-                  <div><strong>Jaipur Office:</strong> Cyber Operations Hub, Malviya Nagar, Jaipur, Rajasthan 302017</div>
-                  <div><strong>Gurugram Office:</strong> Enterprise Defense Center, Cyber City, DLF Phase 2, Gurugram, Haryana 122002</div>
+                  <div><strong>Jaipur:</strong> JTM Mall, Jagatpura</div>
+                  <div><strong>Gurugram:</strong> Pyramid</div>
                 </div>
               </div>
             </div>

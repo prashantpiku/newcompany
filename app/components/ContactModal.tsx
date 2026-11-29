@@ -78,7 +78,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                 Engage RYMA Sovereign Services
               </h3>
               <p className="text-xs text-[#8CA395] mt-1">
-                Share your infrastructure priorities, OEM toolset, or engineering resource requirements.
+                Share your infrastructure priorities or write directly to <a href="mailto:info@ryma.co.in" className="text-[#E6CA85] underline font-mono">info@ryma.co.in</a>.
               </p>
             </div>
 

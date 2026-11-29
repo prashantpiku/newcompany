@@ -31,7 +31,7 @@ export default function Footer() {
             <div className="space-y-2 pt-2 text-[#E2E8F0] font-mono text-[11px]">
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-[#C5A059]" />
-                <span>architects@ryma-defense.com</span>
+                <a href="mailto:info@ryma.co.in" className="hover:text-[#E6CA85] transition-colors">info@ryma.co.in</a>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-[#C5A059]" />

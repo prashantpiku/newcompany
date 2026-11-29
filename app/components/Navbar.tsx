@@ -72,11 +72,18 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
             ))}
           </nav>
 
-          {/* Institutional CTA Button */}
-          <div className="hidden lg:flex items-center gap-4">
+          {/* Institutional CTA Button & Contact info */}
+          <div className="hidden lg:flex items-center gap-5">
+            <a
+              href="mailto:info@ryma.co.in"
+              className="text-xs font-mono text-[#8CA395] hover:text-[#E6CA85] transition-colors flex items-center gap-1.5"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+              <span>info@ryma.co.in</span>
+            </a>
             <button
               onClick={onOpenModal}
-              className="px-6 py-2.5 rounded-lg text-xs font-mono font-bold tracking-wider uppercase bg-gradient-to-r from-[#C5A059] via-[#E6CA85] to-[#C5A059] text-[#040A07] hover:brightness-110 transition-all shadow-md flex items-center gap-2"
+              className="px-5 py-2.5 rounded-lg text-xs font-mono font-bold tracking-wider uppercase bg-gradient-to-r from-[#C5A059] via-[#E6CA85] to-[#C5A059] text-[#040A07] hover:brightness-110 transition-all shadow-md flex items-center gap-2"
             >
               <span>Consult Architect</span>
               <ArrowRight className="w-3.5 h-3.5" />

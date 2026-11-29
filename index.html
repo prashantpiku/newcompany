@@ -146,10 +146,20 @@
 
     const Icons = {
       Crest: () => (
-        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 2l8 4.5v6.5c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V6.5L12 2z"/>
-          <path d="M12 6v14"/>
-          <path d="M8 10h8"/>
+        <svg viewBox="0 0 100 100" className="w-full h-full">
+          <defs>
+            <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#D4AF37" />
+              <stop offset="35%" stopColor="#F5DE98" />
+              <stop offset="70%" stopColor="#C5A059" />
+              <stop offset="100%" stopColor="#9A7732" />
+            </linearGradient>
+          </defs>
+          <path d="M 50,6 L 86,22 C 86,54 72,80 50,94 C 28,80 14,54 14,22 Z" fill="#08140E" stroke="url(#crestGold)" strokeWidth="4" />
+          <path d="M 36,30 L 36,70" stroke="url(#crestGold)" strokeWidth="6" strokeLinecap="round" />
+          <path d="M 36,30 L 52,30 C 60,30 65,35 65,42 C 65,49 59,53 51,53 L 36,53" fill="none" stroke="url(#crestGold)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M 50,53 L 64,70" stroke="url(#crestGold)" strokeWidth="6" strokeLinecap="round" />
+          <circle cx="50" cy="18" r="3.5" fill="#10B981" />
         </svg>
       ),
       Check: () => (
@@ -847,9 +857,13 @@
                     Sovereign cybersecurity infrastructure engineering, turnkey OEM implementation, 
                     regulatory compliance advisory, and 24×7 NOC/SOC managed operations.
                   </p>
-                  <div className="pt-2 text-[11px] font-mono text-[#E2E8F0] space-y-1">
+                  <div className="pt-2 text-[11px] font-mono text-[#E2E8F0] space-y-1.5">
                     <div>Email: <a href="mailto:info@ryma.co.in" className="text-[#E6CA85] hover:underline">info@ryma.co.in</a></div>
-                    <div>HQ: Cyber Defense Operations Center, India</div>
+                    <div>Phone: <span className="text-[#8CA395]">+91 98765 43210</span></div>
+                    <div className="pt-1 space-y-0.5 text-[#8CA395]">
+                      <div><strong>Jaipur Office:</strong> Cyber Operations Hub, Malviya Nagar, Jaipur, Rajasthan 302017</div>
+                      <div><strong>Gurugram Office:</strong> Enterprise Defense Center, Cyber City, DLF Phase 2, Gurugram, Haryana 122002</div>
+                    </div>
                   </div>
                 </div>
                 <div className="font-mono">

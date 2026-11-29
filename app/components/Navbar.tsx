@@ -39,13 +39,23 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
-          {/* Sovereign Crest & Brand */}
+          {/* Sovereign RYMA Logo & Brand */}
           <a href="#" className="flex items-center gap-3.5 group">
-            <div className="w-10 h-10 rounded-lg bg-[#08140E] border border-[#C5A059]/40 flex items-center justify-center text-[#C5A059] shadow-md transition-all duration-300 group-hover:border-[#C5A059]">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2l8 4.5v6.5c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V6.5L12 2z"/>
-                <path d="M12 6v14"/>
-                <path d="M8 10h8"/>
+            <div className="w-10 h-10 rounded-lg bg-[#08140E] border border-[#C5A059]/40 flex items-center justify-center p-1.5 shadow-md transition-all duration-300 group-hover:border-[#C5A059]">
+              <svg viewBox="0 0 100 100" className="w-full h-full">
+                <defs>
+                  <linearGradient id="navRymaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#D4AF37" />
+                    <stop offset="35%" stopColor="#F5DE98" />
+                    <stop offset="70%" stopColor="#C5A059" />
+                    <stop offset="100%" stopColor="#9A7732" />
+                  </linearGradient>
+                </defs>
+                <path d="M 50,6 L 86,22 C 86,54 72,80 50,94 C 28,80 14,54 14,22 Z" fill="#08140E" stroke="url(#navRymaGold)" strokeWidth="4" />
+                <path d="M 36,30 L 36,70" stroke="url(#navRymaGold)" strokeWidth="6" strokeLinecap="round" />
+                <path d="M 36,30 L 52,30 C 60,30 65,35 65,42 C 65,49 59,53 51,53 L 36,53" fill="none" stroke="url(#navRymaGold)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M 50,53 L 64,70" stroke="url(#navRymaGold)" strokeWidth="6" strokeLinecap="round" />
+                <circle cx="50" cy="18" r="3.5" fill="#10B981" />
               </svg>
             </div>
             <div className="flex flex-col">

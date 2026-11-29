@@ -1,53 +1,25 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RYMA | Pure-Play Cybersecurity Services, Multi-Vendor Architecture & 24×7 SOC</title>
-  <meta name="description" content="Turnkey Implementation, Day-2 Operations, Regulatory Compliance (ISO 27001, SOC 2, DPDP, RBI), SASE, Firewalls, EDR/XDR, Networking, and SLA-backed 24×7 L1–L3 SOC with Specialist Co-Sourcing." />
+  <title>RYMA | Royal & Sovereign Enterprise Cyber Defense - Design Showcase</title>
 
-  <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Luxury & Enterprise Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN with Custom Palette -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          colors: {
-            slate: {
-              950: '#0B0F19',
-              900: '#0F172A',
-              800: '#1E293B',
-              700: '#334155',
-              600: '#475569',
-              500: '#64748B',
-              400: '#94A3B8',
-              300: '#CBD5E1',
-              200: '#E2E8F0',
-              100: '#F1F5F9',
-              50: '#F8FAFC',
-            },
-            fog: {
-              50: '#FAFBFD',
-              100: '#F3F5F9',
-              200: '#E8ECF2',
-              300: '#D9E0EB',
-              400: '#94A3B8',
-              500: '#64748B',
-            },
-            safety: {
-              DEFAULT: '#FF5A1F',
-              hover: '#E04810',
-              light: '#FFF2EB',
-              muted: 'rgba(255, 90, 31, 0.12)',
-            }
-          },
           fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            royal: ['"Cinzel"', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           }
@@ -62,102 +34,183 @@
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
   <style>
-    :root {
-      --bg-primary: #FAFBFD;
-      --bg-secondary: #F3F5F9;
-      --bg-card: #FFFFFF;
-      --text-main: #0F172A;
-      --text-muted: #475569;
-      --border-color: #E2E8F0;
-      --header-bg: rgba(250, 251, 253, 0.94);
+    /* THEME 1: OBSIDIAN & SOVEREIGN GOLD */
+    .theme-gold {
+      --bg-root: #080A10;
+      --bg-surface: #0E131F;
+      --bg-card: #141B2D;
+      --bg-card-hover: #19223A;
+      --text-main: #FBFBFC;
+      --text-subtle: #9EA8BC;
+      --accent-primary: #D4AF37; /* Sovereign Polished Gold */
+      --accent-glow: rgba(212, 175, 55, 0.25);
+      --accent-secondary: #FF6B35; /* Safety Amber-Orange */
+      --border-royal: #2A364F;
+      --border-highlight: rgba(212, 175, 55, 0.45);
+      --badge-bg: rgba(212, 175, 55, 0.12);
+      --badge-text: #F3CA65;
+      --royal-gradient: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+      --royal-border: 1px solid rgba(212, 175, 55, 0.35);
     }
-    .dark {
-      --bg-primary: #0B0F19;
-      --bg-secondary: #0F172A;
-      --bg-card: #151D30;
+
+    /* THEME 2: IMPERIAL SAPPHIRE & POLISHED GOLD */
+    .theme-sapphire {
+      --bg-root: #040915;
+      --bg-surface: #0A1428;
+      --bg-card: #0F1F3D;
+      --bg-card-hover: #152A52;
       --text-main: #F8FAFC;
-      --text-muted: #94A3B8;
-      --border-color: #1E293B;
-      --header-bg: rgba(11, 15, 25, 0.94);
+      --text-subtle: #94A3B8;
+      --accent-primary: #38BDF8; /* Electric Imperial Sapphire */
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --accent-secondary: #EAB308; /* Imperial Crown Gold */
+      --border-royal: #1E3A6E;
+      --border-highlight: rgba(56, 189, 248, 0.45);
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --badge-text: #7DD3FC;
+      --royal-gradient: linear-gradient(135deg, #1E40AF 0%, #38BDF8 50%, #93C5FD 100%);
+      --royal-border: 1px solid rgba(56, 189, 248, 0.35);
     }
+
+    /* THEME 3: SOVEREIGN EMERALD & BURNISHED GOLD */
+    .theme-emerald {
+      --bg-root: #030A07;
+      --bg-surface: #07150F;
+      --bg-card: #0C2117;
+      --bg-card-hover: #123023;
+      --text-main: #F9FAF8;
+      --text-subtle: #A3B899;
+      --accent-primary: #10B981; /* Royal Emerald */
+      --accent-glow: rgba(16, 185, 129, 0.25);
+      --accent-secondary: #D4AF37; /* Sovereign Gold */
+      --border-royal: #16402E;
+      --border-highlight: rgba(16, 185, 129, 0.45);
+      --badge-bg: rgba(16, 185, 129, 0.12);
+      --badge-text: #6EE7B7;
+      --royal-gradient: linear-gradient(135deg, #065F46 0%, #10B981 50%, #A7F3D0 100%);
+      --royal-border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
     body {
-      background-color: var(--bg-primary);
+      background-color: var(--bg-root);
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
       -webkit-font-smoothing: antialiased;
     }
-    .enterprise-card {
+
+    .gold-gradient-text {
+      background: var(--royal-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .royal-card {
       background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid var(--border-royal);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .enterprise-card:hover {
-      border-color: rgba(255, 90, 31, 0.4);
-      box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.08);
+
+    .royal-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-highlight);
+      box-shadow: 0 16px 40px -10px var(--accent-glow);
     }
-    .dark .enterprise-card:hover {
-      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+
+    .badge-royal {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--border-highlight);
     }
-    .badge-safety {
-      background-color: rgba(255, 90, 31, 0.08);
-      color: #FF5A1F;
-      border: 1px solid rgba(255, 90, 31, 0.25);
-    }
-    .badge-slate {
-      background-color: var(--bg-secondary);
-      color: var(--text-muted);
-      border: 1px solid var(--border-color);
+
+    /* Subtle luxury mesh watermark */
+    .luxury-mesh {
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.04) 0%, transparent 25%),
+        radial-gradient(circle at 90% 80%, rgba(255, 107, 53, 0.03) 0%, transparent 30%);
     }
   </style>
 </head>
-<body class="selection:bg-safety selection:text-white">
+<body class="theme-gold luxury-mesh">
   <div id="root"></div>
 
   <script type="text/babel">
-    const { useState, useEffect } = React;
+    const { useState } = React;
 
-    // SVG Icons
+    // SVG Crests & Icons
     const Icons = {
-      Shield: () => (
-        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Crown: () => (
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/>
+          <path d="M5 20h14"/>
+        </svg>
       ),
-      Check: () => (
-        <svg className="w-3.5 h-3.5 text-safety" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      ShieldRoyal: () => (
+        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 2l8 4.5v6.5c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V6.5L12 2z"/>
+          <path d="M12 6v14"/>
+          <path d="M8 10h8"/>
+        </svg>
+      ),
+      CheckGold: () => (
+        <svg className="w-3.5 h-3.5 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
       ),
       ArrowRight: () => (
-        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
       ),
-      Sun: () => (
-        <svg className="w-4 h-4 text-safety" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      ),
-      Moon: () => (
-        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      ),
-      X: () => (
-        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      ),
-      Activity: () => (
-        <svg className="w-3.5 h-3.5 animate-pulse text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      ),
-      FileCheck: () => (
-        <svg className="w-5 h-5 text-safety" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+      Sparkles: () => (
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 3l1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5z"/>
+        </svg>
       )
     };
 
     function App() {
-      const [isDark, setIsDark] = useState(false);
+      const [currentTheme, setCurrentTheme] = useState('theme-gold');
       const [modalOpen, setModalOpen] = useState(false);
-      const [selectedCategory, setSelectedCategory] = useState('all');
       const [engineersCount, setEngineersCount] = useState(3);
       const [tier, setTier] = useState('l2');
-      const [submitted, setSubmitted] = useState(false);
 
-      const toggleTheme = () => {
-        setIsDark(!isDark);
-        document.documentElement.classList.toggle('dark', !isDark);
+      const setTheme = (name) => {
+        document.body.className = `${name} luxury-mesh`;
+        setCurrentTheme(name);
       };
+
+      const themes = [
+        {
+          id: 'theme-gold',
+          name: '1. Sovereign Gold & Obsidian',
+          tag: 'Most Recommended',
+          accent: '#D4AF37',
+          sub: '#FF6B35',
+          bg: '#080A10',
+          desc: 'Deepest executive obsidian background with polished imperial gold typography, warm amber safety accents, and hairline gilded borders. Unmatched prestige.'
+        },
+        {
+          id: 'theme-sapphire',
+          name: '2. Imperial Sapphire & Gold',
+          tag: 'Diplomatic / Elite Defense',
+          accent: '#38BDF8',
+          sub: '#EAB308',
+          bg: '#040915',
+          desc: 'Midnight navy sapphire foundation with incandescent cyber blue glow and gold accents. Resembles high-security national defense and sovereign intelligence.'
+        },
+        {
+          id: 'theme-emerald',
+          name: '3. Sovereign Emerald & Bronze',
+          tag: 'Private Banking / Institutional',
+          accent: '#10B981',
+          sub: '#D4AF37',
+          bg: '#030A07',
+          desc: 'Prestige forest obsidian with royal emerald luster and burnished gold. Echoes private wealth institutions, zero-risk governance, and Swiss security.'
+        }
+      ];
 
       // ROI calculations (INR)
       const baseMonthly = tier === 'l2' ? 120000 : 220000;
@@ -166,347 +219,270 @@
       const rymaTotalAnnual = rymaRateMonthly * 12 * engineersCount;
       const annualSavings = fteTotalAnnual - rymaTotalAnnual;
       const savingsPercent = Math.round((annualSavings / fteTotalAnnual) * 100);
-
       const formatLakhs = (val) => '₹' + (val / 100000).toFixed(1) + ' Lakhs';
 
-      const techStack = [
-        // SASE
-        { cat: 'sase', name: 'Netskope', role: 'Cloud SASE & CASB', spec: 'Next-Gen SWG, Private Access (ZTNA), Inline DLP & Cloud Security Posture', cert: 'Certified Netskope Team', caps: ['ZTNA Micro-segmentation', 'Inline DLP tuning', 'Cloud Policy Admin'] },
-        { cat: 'sase', name: 'Zscaler (ZIA & ZPA)', role: 'Zero Trust Exchange', spec: 'SSL Decryption at scale, ZIA Internet Protection, ZPA Private Applications, ZDX monitoring', cert: 'ZCCA-IA Certified', caps: ['Client Connector Fleet', 'PAC File Traffic Optimization', 'L3 TAC Escalations'] },
-        { cat: 'sase', name: 'Palo Alto Prisma Access', role: 'Cloud SASE & ADEM', spec: 'Unified GlobalProtect agent, Autonomous Digital Experience, Branch SD-WAN linking', cert: 'Palo Alto Certified', caps: ['Multi-tenant Onboarding', 'Active Directory Sync', 'Day-2 Operations'] },
-        { cat: 'sase', name: 'Cisco Umbrella & Duo', role: 'DNS Security & MFA', spec: 'DNS Layer Enforcement, Cloud Delivery Firewall (CDFW), Zero Trust Identity verification', cert: 'Cisco Premier Pod', caps: ['DNS Security Rollout', 'Duo SSO/MFA Architecture', 'Roaming Client Fleet'] },
-
-        // Firewalls
-        { cat: 'firewall', name: 'Palo Alto Networks', role: 'NGFW & Panorama CMS', spec: 'PA-Series Hardware & VM-Series, App-ID, Threat Prevention, WildFire, Panorama', cert: 'PCNSE / PCNSA', caps: ['Rule-Base Optimization', 'HA Active/Passive Clustering', 'Zero-Downtime OS Upgrades'] },
-        { cat: 'firewall', name: 'Fortinet FortiGate', role: 'Security Fabric & SD-WAN', spec: 'FortiOS, FortiManager, FortiAnalyzer, Secure SD-WAN mesh, ASIC Hardware acceleration', cert: 'NSE 4 - 8 Certified', caps: ['Secure SD-WAN Cutover', 'FortiManager Templates', 'IPSec Tunnel Tuning'] },
-        { cat: 'firewall', name: 'Check Point Quantum', role: 'Hyperscale Network Defense', spec: 'Maestro Hyperscale, SmartConsole, ThreatCloud AI, SandBlast Zero-Day prevention', cert: 'CCSA / CCSE', caps: ['ClusterXL Architecture', 'SmartCenter Policy Push', 'SecureXL Hardware Tuning'] },
-
-        // Endpoint
-        { cat: 'endpoint', name: 'CrowdStrike Falcon', role: 'Cloud-Native EDR/XDR', spec: 'Falcon Insight EDR, Prevent NGAV, OverWatch Threat Hunting, Falcon Identity Protection', cert: 'CrowdStrike Certified', caps: ['Sensor Fleet Automation', 'Host Isolation Playbooks', 'Custom IOA & IOC Rules'] },
-        { cat: 'endpoint', name: 'Trellix (McAfee + FireEye)', role: 'Endpoint & Extended Defense', spec: 'ePolicy Orchestrator (ePO), Trellix ENS, EDR, Network Forensic analysis', cert: 'Trellix Specialist', caps: ['ePO Server Administration', 'Exploit Prevention Rules', 'Migration to SaaS ePO'] },
-        { cat: 'endpoint', name: 'Trend Micro Vision One', role: 'XDR & Workload Defense', spec: 'Apex One, Deep Security for hybrid cloud, Email Security and Multi-vector triage', cert: 'Certified Trend Engineers', caps: ['Multi-Vector Threat Triage', 'Agentless Cloud Protection', 'Server Vulnerability Shielding'] },
-        { cat: 'endpoint', name: 'SentinelOne Singularity', role: 'Autonomous XDR & Rollback', spec: 'ActiveEDR, Storyline triage, Automated 1-Click Rollback for ransomware remediation', cert: 'SentinelOne Specialist', caps: ['Enterprise Policy Baselining', 'Ransomware Reversal Automation', 'Rogue Device Discovery'] },
-
-        // Networking
-        { cat: 'network', name: 'Cisco Enterprise & Meraki', role: 'Routing, Switching & SD-WAN', spec: 'Catalyst 9000, Nexus Data Center, Meraki MX/MS/MR, Cisco SD-WAN (Viptela)', cert: 'CCNP / CCIE', caps: ['Core/Spine-Leaf Fabric', 'BGP & MPLS Routing Tuning', 'Zero-Touch Provisioning'] },
-        { cat: 'network', name: 'Arista Networks', role: 'Cloud Data Center Fabrics', spec: 'EOS, CloudVision (CVP), 7000-series switches, VXLAN EVPN fabrics, Automated telemetry', cert: 'Arista ACE Certified', caps: ['EVPN-VXLAN Spine-Leaf', 'Telemetry & Flow Monitoring', 'Automated Change Control'] },
-        { cat: 'network', name: 'Juniper Networks', role: 'Enterprise Routing & Mist AI', spec: 'Junos OS, MX Edge Routers, EX/QFX Switches, Mist AI Wireless & SD-WAN', cert: 'JNCIP / JNCIA', caps: ['Junos Route Engine Tuning', 'Mist AI Wireless Optimization', 'Branch Virtual Chassis Setup'] },
-
-        // SIEM & SOC
-        { cat: 'siem', name: 'Microsoft Sentinel', role: 'Cloud-Native SIEM & SOAR', spec: 'KQL Analytics Rules, M365/Azure/AWS Ingest connectors, Logic Apps SOAR response', cert: 'Microsoft SC-100/200', caps: ['Log Ingestion Cost Optimization', 'Custom KQL Detection Rules', 'Automated SOAR Playbooks'] },
-        { cat: 'siem', name: 'Splunk Enterprise Security', role: 'Security Analytics & SIEM', spec: 'Splunk ES, Correlation Searches, Heavy Forwarders, Data Models & Notable Events', cert: 'Splunk Architect', caps: ['Data Onboarding & Parsing', 'CIM Compliance Mapping', 'SOC Dashboard Engineering'] },
-        { cat: 'siem', name: 'IBM QRadar & Cortex XSIAM', role: 'Enterprise SIEM & Autonomous SOC', spec: 'QRadar SIEM/QFlow, Palo Alto Cortex XSIAM autonomous threat triage engine', cert: 'Enterprise SIEM Team', caps: ['Log Source Integration', 'Offense Tuning & Noise Cut', 'Custom DSM Development'] },
-
-        // IAM & MDM
-        { cat: 'iam', name: 'CyberArk & SailPoint', role: 'Privileged Access & Identity', spec: 'CyberArk EPV, CPM, PVWA, PSM, Conjur, SailPoint IdentityIQ & Identity Security Cloud', cert: 'Identity Specialists', caps: ['Privileged Account Discovery', 'Password Vaulting & Safe RBAC', 'Session Recording & Audit'] },
-        { cat: 'iam', name: 'Scalefusion & 42Gears', role: 'Unified Endpoint Management (MDM)', spec: 'Mobile Device Management for iOS, Android, Windows & Rugged Devices, Kiosk Lockdowns', cert: 'MDM Deployment Pod', caps: ['Zero-Touch Enrollment', 'Application Whitelisting', 'Remote Wipe & Geofencing'] },
-        { cat: 'iam', name: 'ManageEngine & Entra ID', role: 'Directory & Endpoint Central', spec: 'Microsoft Entra ID (Azure AD), Conditional Access, ManageEngine Endpoint Central & PAM360', cert: 'IAM Specialists', caps: ['Conditional Access Policies', 'Automated Patch Management', 'Asset Discovery & Compliance'] }
-      ];
-
-      const compliances = [
-        { name: 'ISO/IEC 27001:2022', badge: 'Global ISMS Standard', desc: 'Complete ISMS design, gap assessment, Annex A technical controls, and Stage 1 & 2 audit certification readiness.', items: ['Risk Assessment Methodology', 'Security Policy Architecture', 'Access Control & Cryptography', 'Internal Audit Readiness'] },
-        { name: 'SOC 2 (Type I & Type II)', badge: 'SaaS & Cloud Trust Criteria', desc: 'Preparation for AICPA SOC 2 examinations across Security, Availability, Confidentiality, and Privacy.', items: ['Continuous Control Monitoring', 'Vendor & Third-Party Risk (TPRM)', 'Change Management Audits', 'Evidence Collection Automation'] },
-        { name: 'NIST CSF 2.0 & SP 800-53', badge: 'Enterprise Framework', desc: 'Aligning enterprise technical controls across Identify, Protect, Detect, Respond, Recover, and Govern.', items: ['Maturity Model Scoring', 'Zero Trust Architecture Alignment', 'Supply Chain Risk Management', 'Incident Response Playbooks'] },
-        { name: 'DPDP Act (India) & GDPR (EU)', badge: 'Statutory Privacy Laws', desc: 'Data mapping, consent governance, Data Protection Officer (DPO) advisory, cross-border transfer rules.', items: ['Data Discovery & Classification', 'Data Principal Notice Management', '6-Hour Breach Notification Protocols', 'Privacy Impact Assessments (DPIA)'] },
-        { name: 'RBI Cyber Security & SEBI CS', badge: 'BFSI & Fintech Mandates', desc: 'Mandatory technical control validation for banks, NBFCs, payment aggregators, and stock brokerages.', items: ['Board Cybersecurity Reporting', 'Continuous SOC Baselining', 'Air-Gapped Backup Validation', 'Third-Party Forensic Audits'] },
-        { name: 'PCI DSS 4.0 & HIPAA', badge: 'Payments & Healthcare', desc: 'Securing Cardholder Data Environments (CDE) and Electronic Protected Health Information (ePHI).', items: ['Network Segmentation Testing', 'MFA for Console Access', 'Web Application Firewall Enforcement', 'Continuous Vulnerability Scans'] }
-      ];
-
-      const filteredTech = selectedCategory === 'all' 
-        ? techStack 
-        : techStack.filter(t => t.cat === selectedCategory);
-
       return (
-        <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-main)]">
+        <div className="min-h-screen flex flex-col">
           
-          {/* Top Navbar */}
-          <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--header-bg)] backdrop-blur-md border-b border-[var(--border-color)]">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+          {/* TOP ROYAL THEME SELECTOR BAR (Interactive Demo) */}
+          <div className="sticky top-0 z-50 bg-[#080A10]/95 backdrop-blur-md border-b border-amber-500/30 px-4 py-3 shadow-xl">
+            <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5">
+                <div className="p-1.5 rounded bg-amber-500/20 text-[#D4AF37] border border-amber-500/40">
+                  <Icons.Crown />
+                </div>
+                <div>
+                  <span className="text-xs font-royal tracking-widest text-[#D4AF37] font-bold block">
+                    ROYAL DESIGN SHOWCASE & THEME PICKER
+                  </span>
+                  <span className="text-[11px] text-slate-400">
+                    Click any royal palette below to see the whole website transform live:
+                  </span>
+                </div>
+              </div>
+
+              {/* Theme Buttons */}
+              <div className="flex flex-wrap items-center gap-2">
+                {themes.map((th) => (
+                  <button
+                    key={th.id}
+                    onClick={() => setTheme(th.id)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 border transition-all ${
+                      currentTheme === th.id
+                        ? 'border-[#D4AF37] bg-gradient-to-r from-amber-500/20 to-amber-700/20 text-white shadow-lg ring-1 ring-[#D4AF37]'
+                        : 'border-slate-800 bg-slate-900/80 text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: th.accent }}></span>
+                    <span>{th.name.split('.')[1]}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Luxury Executive Navbar */}
+          <header className="border-b border-[var(--border-royal)] bg-[var(--bg-root)]/90 backdrop-blur-md">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
               
-              {/* Brand */}
-              <a href="#" className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-slate-900 dark:bg-slate-800 border border-slate-700 flex items-center justify-center text-safety">
-                  <Icons.Shield />
+              {/* Brand Logo with Royal Crest */}
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-highlight)] flex items-center justify-center text-[var(--accent-primary)] shadow-md">
+                  <Icons.ShieldRoyal />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <span className="text-2xl font-royal tracking-[0.2em] font-extrabold text-[var(--text-main)] flex items-center gap-2">
                     RYMA
-                    <span className="w-1.5 h-1.5 rounded-full bg-safety"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-secondary)]"></span>
                   </span>
-                  <span className="text-[10px] tracking-wider uppercase font-semibold text-slate-500">
-                    Pure-Play Cyber Defense
+                  <span className="text-[10px] tracking-[0.25em] uppercase font-mono text-[var(--text-subtle)] font-medium">
+                    Sovereign Cyber Defense
                   </span>
                 </div>
-              </a>
+              </div>
 
               {/* Navigation links */}
-              <nav className="hidden lg:flex items-center gap-8 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                <a href="#services" className="hover:text-safety transition-colors">Services</a>
-                <a href="#technologies" className="hover:text-safety transition-colors">OEM Stack</a>
-                <a href="#compliance" className="hover:text-safety transition-colors">Compliance & GRC</a>
-                <a href="#soc" className="hover:text-safety transition-colors">24×7 SOC</a>
-                <a href="#lending" className="hover:text-safety transition-colors">Resource Lending</a>
-                <a href="#calculator" className="hover:text-safety transition-colors">ROI Calculator</a>
+              <nav className="hidden lg:flex items-center gap-8 text-xs font-medium tracking-wide text-[var(--text-subtle)]">
+                <a href="#services" className="hover:text-[var(--accent-primary)] transition-colors">Services & Operations</a>
+                <a href="#technologies" className="hover:text-[var(--accent-primary)] transition-colors">OEM Technology Stack</a>
+                <a href="#compliance" className="hover:text-[var(--accent-primary)] transition-colors">Compliance & GRC</a>
+                <a href="#soc" className="hover:text-[var(--accent-primary)] transition-colors">24×7 Sovereign SOC</a>
+                <a href="#calculator" className="hover:text-[var(--accent-primary)] transition-colors">Co-Sourcing ROI</a>
               </nav>
 
-              {/* Actions */}
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={toggleTheme}
-                  className="p-2 rounded-lg border border-[var(--border-color)] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                  aria-label="Toggle Theme"
-                >
-                  {isDark ? <Icons.Sun /> : <Icons.Moon />}
-                </button>
-                <button
-                  onClick={() => setModalOpen(true)}
-                  className="px-5 py-2.5 rounded-lg text-xs font-bold bg-safety text-white hover:bg-safety-hover transition-colors shadow-sm flex items-center gap-2"
-                >
-                  <span>Consult an Architect</span>
-                  <Icons.ArrowRight />
-                </button>
-              </div>
+              {/* CTA */}
+              <button
+                onClick={() => setModalOpen(true)}
+                className="px-6 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#D4AF37] to-[#B38728] text-slate-950 hover:brightness-110 transition-all shadow-md flex items-center gap-2 font-mono"
+              >
+                <span>Engage Architect</span>
+                <Icons.ArrowRight />
+              </button>
             </div>
           </header>
 
-          {/* Hero Section */}
-          <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 border-b border-[var(--border-color)] overflow-hidden">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          {/* HERO SECTION */}
+          <section className="relative pt-24 pb-20 md:pt-32 md:pb-28 border-b border-[var(--border-royal)]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
+                {/* Headline and editorial authority */}
                 <div className="lg:col-span-7 space-y-6">
-                  <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full badge-safety text-xs font-semibold tracking-wide uppercase">
-                    <span className="w-2 h-2 rounded-full bg-safety animate-pulse"></span>
-                    Enterprise Cybersecurity & Infrastructure Operations
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full badge-royal text-xs font-mono uppercase tracking-widest font-semibold">
+                    <Icons.Sparkles />
+                    <span>Pure-Play Cybersecurity & Co-Sourcing</span>
                   </div>
 
-                  <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.12]">
-                    Architecting, Deploying & Operating <br className="hidden sm:inline" />
-                    <span className="text-safety">Mission-Critical</span> Cyber Defense.
+                  <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-[var(--text-main)] leading-[1.15]">
+                    The Sovereign Standard for <br className="hidden sm:inline" />
+                    <span className="gold-gradient-text italic font-serif">Mission-Critical</span> Cyber Defense.
                   </h1>
 
-                  <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-                    RYMA delivers turnkey security architecture, regulatory compliance, multi-vendor OEM deployments, 
-                    and 24×7 managed SOC & NOC operations. Eliminate engineering hiring bottlenecks by 
-                    <strong className="text-slate-900 dark:text-white font-semibold"> co-sourcing certified OEM specialists on demand</strong>.
+                  <p className="text-base sm:text-lg text-[var(--text-subtle)] leading-relaxed max-w-2xl font-light">
+                    RYMA engineers turnkey cloud boundaries, strict statutory compliance, and 24×7 NOC/SOC vigilance for enterprises requiring absolute zero-failure guarantees. Co-source verified OEM master architects on demand.
                   </p>
 
                   <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                     <button
                       onClick={() => setModalOpen(true)}
-                      className="px-6 py-3.5 rounded-lg text-sm font-bold bg-safety text-white hover:bg-safety-hover transition-colors shadow-sm flex items-center justify-center gap-2"
+                      className="px-7 py-3.5 rounded-lg text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#D4AF37] via-[#F3CA65] to-[#B38728] text-slate-950 hover:brightness-110 transition-all shadow-lg flex items-center justify-center gap-2 font-mono"
                     >
-                      <span>Request Specialist Co-Sourcing</span>
+                      <span>Request Master Co-Sourcing</span>
                       <Icons.ArrowRight />
                     </button>
                     <a
                       href="#technologies"
-                      className="px-6 py-3.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600 transition-colors text-center"
+                      className="px-6 py-3.5 rounded-lg text-xs font-semibold uppercase tracking-wider border border-[var(--border-royal)] bg-[var(--bg-surface)] text-[var(--text-main)] hover:border-[var(--border-highlight)] transition-colors text-center font-mono"
                     >
-                      Explore OEM Stack
+                      Explore 35+ OEMs
                     </a>
                   </div>
 
-                  <div className="pt-4 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-slate-500">
-                    <div className="flex items-center gap-1.5"><Icons.Check /><span>OEM Certified (PCNSE, CCIE, CISSP)</span></div>
-                    <div className="flex items-center gap-1.5"><Icons.Check /><span>ISO 27001 & SOC 2 Aligned</span></div>
-                    <div className="flex items-center gap-1.5"><Icons.Check /><span>SLA-Backed L1–L3 Escalation</span></div>
+                  <div className="pt-4 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-[var(--text-subtle)] font-mono">
+                    <div className="flex items-center gap-1.5"><Icons.CheckGold /><span>CCIE, PCNSE & CISSP Certified</span></div>
+                    <div className="flex items-center gap-1.5"><Icons.CheckGold /><span>ISO 27001 & SOC 2 Aligned</span></div>
+                    <div className="flex items-center gap-1.5"><Icons.CheckGold /><span>&lt; 15-Minute P1 SLA</span></div>
                   </div>
                 </div>
 
-                {/* Right Architecture Card */}
+                {/* Right Royal Architecture Blueprint */}
                 <div className="lg:col-span-5">
-                  <div className="enterprise-card rounded-2xl p-6 sm:p-8 space-y-5">
-                    <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
+                  <div className="royal-card rounded-2xl p-7 space-y-5 relative">
+                    <div className="flex items-center justify-between border-b border-[var(--border-royal)] pb-4">
                       <div>
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">Unified Cyber Operations</h3>
-                        <p className="text-xs text-slate-500">Advisory • Implementation • NOC/SOC</p>
+                        <h3 className="text-sm font-royal font-bold text-[var(--text-main)] tracking-wider">
+                          ENTERPRISE SECURITY FABRIC
+                        </h3>
+                        <p className="text-xs text-[var(--text-subtle)]">Advisory • Implementation • NOC/SOC</p>
                       </div>
-                      <span className="badge-slate text-[11px] font-mono px-2 py-0.5 rounded font-bold">ACTIVE SLA</span>
+                      <span className="badge-royal text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase">
+                        Active SLA
+                      </span>
                     </div>
 
                     <div className="space-y-3 font-mono text-xs">
-                      <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-[var(--border-color)] flex items-center justify-between">
-                        <span className="font-sans font-medium text-slate-800 dark:text-slate-200">SASE & Zero Trust Perimeter</span>
-                        <span className="text-slate-500 text-[11px]">Netskope • Zscaler • Prisma</span>
+                      <div className="p-3.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-royal)] flex items-center justify-between">
+                        <span className="font-sans font-medium text-[var(--text-main)]">SASE & Zero Trust Perimeter</span>
+                        <span className="text-[var(--text-subtle)] text-[11px]">Netskope • Zscaler • Prisma</span>
                       </div>
-                      <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-[var(--border-color)] flex items-center justify-between">
-                        <span className="font-sans font-medium text-slate-800 dark:text-slate-200">Next-Gen Firewalls & SD-WAN</span>
-                        <span className="text-slate-500 text-[11px]">Palo Alto • Fortinet • Check Point</span>
+                      <div className="p-3.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-royal)] flex items-center justify-between">
+                        <span className="font-sans font-medium text-[var(--text-main)]">Next-Gen Firewalls & SD-WAN</span>
+                        <span className="text-[var(--text-subtle)] text-[11px]">Palo Alto • Fortinet • Check Point</span>
                       </div>
-                      <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-[var(--border-color)] flex items-center justify-between">
-                        <span className="font-sans font-medium text-slate-800 dark:text-slate-200">Endpoint XDR & MDM</span>
-                        <span className="text-slate-500 text-[11px]">CrowdStrike • ScaleFusion • 42Gears</span>
+                      <div className="p-3.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-royal)] flex items-center justify-between">
+                        <span className="font-sans font-medium text-[var(--text-main)]">Endpoint XDR & MDM Fleet</span>
+                        <span className="text-[var(--text-subtle)] text-[11px]">CrowdStrike • Scalefusion • 42Gears</span>
                       </div>
-                      <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-[var(--border-color)] flex items-center justify-between">
-                        <span className="font-sans font-medium text-slate-800 dark:text-slate-200">SIEM & Threat Operations</span>
-                        <span className="text-slate-500 text-[11px]">Sentinel • Splunk • QRadar</span>
+                      <div className="p-3.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-royal)] flex items-center justify-between">
+                        <span className="font-sans font-medium text-[var(--text-main)]">Autonomous SIEM & SOC</span>
+                        <span className="text-[var(--text-subtle)] text-[11px]">Sentinel • Splunk • QRadar</span>
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-[var(--border-color)] flex items-center justify-between text-xs text-slate-500">
+                    <div className="pt-3 border-t border-[var(--border-royal)] flex items-center justify-between text-xs text-[var(--text-subtle)]">
                       <span>Multi-Vendor Certified Pods</span>
-                      <span className="font-semibold text-safety">Turnkey Deployment &gt;</span>
+                      <span className="font-semibold text-[var(--accent-primary)] font-mono">Turnkey Deployment &gt;</span>
                     </div>
                   </div>
                 </div>
 
               </div>
-
-              {/* Metric strip */}
-              <div className="mt-16 pt-10 border-t border-[var(--border-color)] grid grid-cols-2 lg:grid-cols-4 gap-6">
-                <div>
-                  <div className="text-3xl font-extrabold text-slate-900 dark:text-white font-mono">35+</div>
-                  <div className="text-xs text-slate-500">Enterprise OEMs Supported</div>
-                </div>
-                <div>
-                  <div className="text-3xl font-extrabold text-slate-900 dark:text-white font-mono">24/7/365</div>
-                  <div className="text-xs text-slate-500">L1–L3 Global NOC & SOC</div>
-                </div>
-                <div>
-                  <div className="text-3xl font-extrabold text-slate-900 dark:text-white font-mono">60%+</div>
-                  <div className="text-xs text-slate-500">Lower OpEx vs Full-Time Hire</div>
-                </div>
-                <div>
-                  <div className="text-3xl font-extrabold text-slate-900 dark:text-white font-mono">&lt; 15m</div>
-                  <div className="text-xs text-slate-500">P1 Incident Triage SLA</div>
-                </div>
-              </div>
-
             </div>
           </section>
 
-          {/* Services Overview */}
-          <section id="services" className="py-24 border-b border-[var(--border-color)] bg-[var(--bg-secondary)]">
+          {/* DESIGN PALETTE COMPARISON CARDS */}
+          <section className="py-20 border-b border-[var(--border-royal)] bg-[var(--bg-surface)]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              
-              <div className="max-w-3xl mb-16">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-safety text-xs font-semibold uppercase tracking-wider mb-4">
-                  Service Capabilities
-                </div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                  End-to-End Cyber Infrastructure Lifecycle Management
+              <div className="max-w-3xl mb-12">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#D4AF37] font-semibold block mb-2">
+                  CURATED LUXURY PREVIEWS
+                </span>
+                <h2 className="text-3xl font-serif font-bold text-[var(--text-main)]">
+                  Three Prestigious Aesthetics Designed For RYMA
                 </h2>
-                <p className="mt-4 text-base text-slate-600 dark:text-slate-300">
-                  From architecture validation to post-implementation operations and round-the-clock SOC monitoring, 
-                  RYMA provides structured delivery models tailored to your security posture.
+                <p className="mt-2 text-sm text-[var(--text-subtle)]">
+                  Compare how each aesthetic elevates your brand from ordinary tech agency to elite sovereign advisory:
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {[
-                  { cat: 'Design & Deployment', title: 'Turnkey Implementation & Migration', desc: 'Architecture design, zero-impact cutovers, high-availability cluster deployments, and cloud security integrations.', caps: ['Greenfield SASE & SD-WAN rollout', 'Legacy-to-Cloud firewall migration', 'Gold standard baseline hardening'] },
-                  { cat: 'Managed Operations', title: 'Day-to-Day Administration & Lifecycle', desc: 'Proactive management of security infrastructure without burdening internal teams with routine operational overhead.', caps: ['Policy updates, NAT rules, URL filtering', 'Signature updates & OS patch management', 'Automated config backup & drift detection'] },
-                  { cat: 'Incident & Escalation', title: 'Post-Implementation Troubleshooting', desc: 'Rapid resolution for complex Layer 3 to Layer 7 issues, latency anomalies, VPN tunnel drops, and false positives.', caps: ['P1/P2 critical incident war-room support', 'Deep packet inspection & TCP dump triage', 'Direct OEM TAC escalation (Priority 1)'] },
-                  { cat: 'Network Operations', title: 'Enterprise NOC & Network Implementation', desc: 'Full-lifecycle routing, switching, data center fabrics, and wireless management across multi-vendor networks.', caps: ['Cisco, Arista & Juniper campus/DC implementation', 'BGP/OSPF tuning and SD-WAN QoS policies', '24×7 link monitoring & loss tracking'] },
-                  { cat: 'Cyber Defense', title: 'Managed SOC & Incident Response', desc: 'Round-the-clock threat monitoring, SIEM correlation, triage, and threat containment with SLA-backed response times.', caps: ['24×7 L1 event monitoring & alarm validation', 'L2 deep-dive investigation & threat correlation', 'L3 advanced threat hunting & malware forensics'] },
-                  { cat: 'GRC & Governance', title: 'Compliance, Audits & Zero Trust Advisory', desc: 'Strategic advisory, risk gap analysis, audit readiness, and compliance posture validation against global frameworks.', caps: ['ISO 27001, SOC 2 Type II, NIST gap analysis', 'DPDP (India), GDPR, HIPAA, PCI DSS audits', 'RBI Cyber Security & CERT-In compliance'] }
-                ].map((srv, idx) => (
-                  <div key={idx} className="enterprise-card rounded-xl p-8 flex flex-col justify-between">
-                    <div>
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-safety font-bold block mb-2">{srv.cat}</span>
-                      <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">{srv.title}</h3>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">{srv.desc}</p>
-                      <div className="border-t border-[var(--border-color)] pt-4 space-y-2">
-                        {srv.caps.map((c, cIdx) => (
-                          <div key={cIdx} className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                            <Icons.Check /><span>{c}</span>
-                          </div>
-                        ))}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {themes.map((th) => (
+                  <div
+                    key={th.id}
+                    onClick={() => setTheme(th.id)}
+                    className={`cursor-pointer rounded-2xl p-6 border transition-all ${
+                      currentTheme === th.id
+                        ? 'border-[#D4AF37] ring-2 ring-[#D4AF37]/40 shadow-2xl bg-[var(--bg-card)]'
+                        : 'border-slate-800 bg-slate-900/60 hover:border-slate-600'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-2">
+                        <span className="w-4 h-4 rounded-full border border-white/20" style={{ backgroundColor: th.accent }}></span>
+                        <span className="w-4 h-4 rounded-full border border-white/20" style={{ backgroundColor: th.sub }}></span>
                       </div>
+                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/10 text-[#D4AF37] font-bold border border-amber-500/20">
+                        {th.tag}
+                      </span>
                     </div>
-                    <div className="pt-6 mt-6 border-t border-[var(--border-color)]">
-                      <button onClick={() => setModalOpen(true)} className="text-xs font-bold text-safety flex items-center gap-1.5">
-                        <span>Engage for this capability</span><Icons.ArrowRight />
-                      </button>
-                    </div>
+
+                    <h3 className="text-lg font-royal font-bold text-white mb-2">{th.name}</h3>
+                    <p className="text-xs text-slate-400 leading-relaxed mb-6">{th.desc}</p>
+
+                    <button className="w-full py-2.5 rounded-lg text-xs font-mono font-bold tracking-wider uppercase bg-slate-800 hover:bg-[#D4AF37] hover:text-black text-slate-200 transition-colors">
+                      {currentTheme === th.id ? 'Active Theme' : 'Apply This Theme'}
+                    </button>
                   </div>
                 ))}
               </div>
-
             </div>
           </section>
 
-          {/* OEM & Technology Stack */}
-          <section id="technologies" className="py-24 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
+          {/* TECHNOLOGIES PREVIEW */}
+          <section id="technologies" className="py-24 border-b border-[var(--border-royal)] bg-[var(--bg-root)]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-                <div className="max-w-3xl">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-safety text-xs font-semibold uppercase tracking-wider mb-4">
-                    Technology Stack & OEMs
-                  </div>
-                  <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                    Enterprise Technology Ecosystem
+                <div>
+                  <span className="text-xs font-mono uppercase tracking-widest text-[#D4AF37] font-semibold block mb-2">
+                    TECHNOLOGY ECOSYSTEM
+                  </span>
+                  <h2 className="text-3xl font-serif font-bold text-[var(--text-main)]">
+                    Enterprise OEM Specializations
                   </h2>
-                  <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-                    We do not resell products as a passive broker. We architect, implement, configure, and operate them 
-                    with certified in-house subject matter experts.
-                  </p>
                 </div>
                 <button
                   onClick={() => setModalOpen(true)}
-                  className="px-5 py-2.5 rounded-lg text-xs font-bold bg-safety text-white hover:bg-safety-hover transition-colors shrink-0"
+                  className="px-5 py-2.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-[#D4AF37] to-[#B38728] text-slate-950"
                 >
-                  Request OEM Specialist
+                  Request OEM Pod
                 </button>
               </div>
 
-              {/* Filters */}
-              <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[
-                  { id: 'all', name: 'All Technologies' },
-                  { id: 'sase', name: 'SASE & Cloud Perimeter' },
-                  { id: 'firewall', name: 'NGFW & Perimeter' },
-                  { id: 'endpoint', name: 'Endpoint & XDR' },
-                  { id: 'network', name: 'Networking & SD-WAN' },
-                  { id: 'siem', name: 'SIEM & SOC' },
-                  { id: 'iam', name: 'IAM, PAM & MDM' },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => setSelectedCategory(tab.id)}
-                    className={`px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-all border ${
-                      selectedCategory === tab.id
-                        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 border-transparent shadow-sm'
-                        : 'bg-[var(--bg-secondary)] text-slate-600 dark:text-slate-300 border-[var(--border-color)] hover:border-slate-400'
-                    }`}
-                  >
-                    {tab.name}
-                  </button>
-                ))}
-              </div>
-
-              {/* Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredTech.map((tool, index) => (
-                  <div key={index} className="enterprise-card rounded-xl p-6 flex flex-col justify-between">
+                  { name: 'Netskope & Zscaler', role: 'SASE / SSE Architecture', cert: 'ZCCA-IA & NCCSA', desc: 'Private Access (ZTNA), Next-Gen SWG, Inline DLP, and TLS Decryption at global carrier scale.' },
+                  { name: 'Palo Alto & Fortinet', role: 'Next-Gen Firewall Fabric', cert: 'PCNSE & NSE 8', desc: 'Panorama centralized administration, High-Availability Active/Passive failovers, App-ID hardening.' },
+                  { name: 'CrowdStrike & Trellix', role: 'Endpoint XDR & Threat Response', cert: 'Falcon Certified & ePO', desc: 'OverWatch hunting, automated ransomware containment, custom IOA rules, and fleet telemetry.' },
+                  { name: 'Cisco, Arista & Juniper', role: 'Enterprise Routing & SD-WAN', cert: 'CCIE & Arista ACE', desc: 'EVPN-VXLAN spine-leaf data center fabrics, dynamic BGP tuning, and 24×7 NOC link telemetry.' },
+                  { name: 'Microsoft Sentinel & Splunk', role: 'Cloud-Native SIEM / SOAR', cert: 'SC-100 & Splunk Arch', desc: 'Custom KQL/SPL correlation detection rules, automated incident playbooks, noise elimination.' },
+                  { name: 'Scalefusion & CyberArk', role: 'UEM (MDM) & Privileged Access', cert: 'CyberArk Defender', desc: 'Zero-touch iOS/Android/Windows enrollment, kiosk lockdowns, safe vaulting, and PAM audits.' }
+                ].map((item, idx) => (
+                  <div key={idx} className="royal-card rounded-xl p-6 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-start justify-between gap-4 mb-3">
-                        <div>
-                          <h3 className="text-lg font-bold text-slate-900 dark:text-white">{tool.name}</h3>
-                          <span className="text-xs font-semibold text-safety">{tool.role}</span>
-                        </div>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-[var(--border-color)] font-medium">
-                          {tool.cert}
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-xs font-mono font-bold text-[var(--accent-primary)]">{item.role}</span>
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--bg-surface)] text-[var(--text-subtle)] border border-[var(--border-royal)]">
+                          {item.cert}
                         </span>
                       </div>
-
-                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">{tool.spec}</p>
-
-                      <div className="space-y-1.5 pt-3 border-t border-[var(--border-color)]">
-                        {tool.caps.map((c, cIdx) => (
-                          <div key={cIdx} className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                            <Icons.Check /><span>{c}</span>
-                          </div>
-                        ))}
-                      </div>
+                      <h3 className="text-lg font-serif font-bold text-[var(--text-main)] mb-2">{item.name}</h3>
+                      <p className="text-xs text-[var(--text-subtle)] leading-relaxed">{item.desc}</p>
                     </div>
-
-                    <div className="pt-4 mt-5 border-t border-[var(--border-color)] flex items-center justify-between">
-                      <span className="text-[11px] text-slate-500">Ready for deployment</span>
-                      <button onClick={() => setModalOpen(true)} className="text-xs font-bold text-safety hover:underline">
-                        Lend Engineer &gt;
+                    <div className="pt-4 mt-5 border-t border-[var(--border-royal)] flex items-center justify-between">
+                      <span className="text-[11px] font-mono text-[var(--text-subtle)]">SLA Guaranteed</span>
+                      <button onClick={() => setModalOpen(true)} className="text-xs font-mono font-bold text-[var(--accent-primary)] hover:underline">
+                        Lend Specialist &gt;
                       </button>
                     </div>
                   </div>
@@ -516,143 +492,71 @@
             </div>
           </section>
 
-          {/* Compliance & GRC Section */}
-          <section id="compliance" className="py-24 border-b border-[var(--border-color)] bg-[var(--bg-secondary)]">
+          {/* COMPLIANCE & GRC */}
+          <section id="compliance" className="py-24 border-b border-[var(--border-royal)] bg-[var(--bg-surface)]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              
-              <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-                <div className="max-w-3xl">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-safety text-xs font-semibold uppercase tracking-wider mb-4">
-                    Governance, Risk & Compliance (GRC)
-                  </div>
-                  <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                    Regulatory Compliance & Audit Readiness
-                  </h2>
-                  <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-                    Cybersecurity is inseparable from governance. RYMA translates complex statutory mandates and 
-                    international frameworks into actionable, audit-proof technical architectures.
-                  </p>
-                </div>
-
-                <button
-                  onClick={() => setModalOpen(true)}
-                  className="px-5 py-2.5 rounded-lg text-xs font-bold bg-safety text-white hover:bg-safety-hover transition-colors shrink-0"
-                >
-                  Schedule Gap Assessment
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {compliances.map((fw, idx) => (
-                  <div key={idx} className="enterprise-card rounded-xl p-7 flex flex-col justify-between">
-                    <div>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold mb-3 inline-block">
-                        {fw.badge}
-                      </span>
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">{fw.name}</h3>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">{fw.desc}</p>
-                      <div className="pt-3 border-t border-[var(--border-color)] space-y-1.5">
-                        {fw.items.map((item, iIdx) => (
-                          <div key={iIdx} className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                            <Icons.Check /><span>{item}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="pt-4 mt-5 border-t border-[var(--border-color)]">
-                      <button onClick={() => setModalOpen(true)} className="text-xs font-bold text-safety flex items-center gap-1.5">
-                        <span>Request Audit Checklist</span><Icons.ArrowRight />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-            </div>
-          </section>
-
-          {/* SOC Section */}
-          <section id="soc" className="py-24 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              
-              <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-                <div className="max-w-3xl">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-safety text-xs font-semibold uppercase tracking-wider mb-4">
-                    Managed Cyber Defense
-                  </div>
-                  <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                    24×7 Managed SOC: Level 1 to Level 3 Tiers
-                  </h2>
-                  <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-                    Turnkey, SLA-backed round-the-clock security operations integrating directly with your EDR, SIEM, Firewalls, and Cloud.
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2 self-start md:self-auto text-xs font-mono font-semibold px-3 py-1.5 rounded bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-                  <Icons.Activity /><span>GLOBAL SOC 24/7 ACTIVE</span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {[
-                  { lvl: 'Tier 1', title: 'Triage & Alert Verification', role: '24×7 Eyes-on-Glass Monitoring', sla: '< 15 Min SLA', desc: 'Real-time alert queue filtering, noise elimination, verification of true-positives, and initial ticketing.', tasks: ['Queue filtering & noise cut', 'False alarm elimination', 'Immediate context enrichment'] },
-                  { lvl: 'Tier 2', title: 'Deep Investigation & Scoping', role: 'Incident Response & Containment', sla: '< 30 Min SLA', highlight: true, desc: 'Senior incident handlers correlating multi-stage attack vectors across network logs, endpoint telemetry, and identity trails.', tasks: ['Host isolation & account locking', 'Process tree & command decoding', 'Active IP mitigation blocks'] },
-                  { lvl: 'Tier 3', title: 'Threat Hunting & Forensics', role: 'Advanced Defense & Engineering', sla: '< 1 Hr SLA', desc: 'Principal forensic analysts handling advanced persistent threats (APT), malware reverse engineering, and custom detection.', tasks: ['MITRE ATT&CK threat hunting', 'Memory dump & malware unpacking', 'Custom SIEM/EDR rule creation'] }
-                ].map((tierItem, idx) => (
-                  <div key={idx} className={`enterprise-card rounded-xl p-8 flex flex-col justify-between ${tierItem.highlight ? 'border-safety ring-1 ring-safety/20' : ''}`}>
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="text-xs font-mono font-bold text-slate-500 uppercase">{tierItem.lvl}</span>
-                        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-safety/10 text-safety font-bold">{tierItem.sla}</span>
-                      </div>
-                      <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">{tierItem.title}</h3>
-                      <div className="text-xs font-semibold text-safety mb-4">{tierItem.role}</div>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">{tierItem.desc}</p>
-                      <div className="space-y-2 pt-4 border-t border-[var(--border-color)]">
-                        {tierItem.tasks.map((t, tIdx) => (
-                          <div key={tIdx} className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300">
-                            <Icons.Check /><span>{t}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="pt-6 mt-6 border-t border-[var(--border-color)]">
-                      <button onClick={() => setModalOpen(true)} className="w-full py-2.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-safety hover:text-white dark:bg-slate-800 dark:hover:bg-safety dark:hover:text-white transition-colors">
-                        Deploy {tierItem.lvl} Pod &gt;
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-            </div>
-          </section>
-
-          {/* Calculator Section */}
-          <section id="calculator" className="py-24 border-b border-[var(--border-color)] bg-[var(--bg-secondary)]">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              
-              <div className="max-w-3xl mb-16">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-safety text-xs font-semibold uppercase tracking-wider mb-4">
-                  Economic Efficiency & Co-Sourcing
-                </div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                  Why Hire When You Can Lend?
+              <div className="max-w-3xl mb-12">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#D4AF37] font-semibold block mb-2">
+                  STATUTORY ASSURANCE
+                </span>
+                <h2 className="text-3xl font-serif font-bold text-[var(--text-main)]">
+                  Regulatory Frameworks & Audit Readiness
                 </h2>
-                <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-                  Hiring full-time cybersecurity engineers involves skyrocketing payrolls, high recruitment commissions, 
-                  rapid turnover, and expensive training. RYMA co-sourcing gives you instant access to enterprise talent at a fraction of the cost.
+                <p className="mt-2 text-sm text-[var(--text-subtle)]">
+                  Aligning your technical infrastructure with mandatory domestic and global governance standards:
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  { name: 'ISO/IEC 27001:2022', badge: 'Global ISMS Standard', desc: 'Complete ISMS architecture, gap audits, Annex A technical controls, and Stage 1 & 2 certification support.' },
+                  { name: 'SOC 2 Type I & Type II', badge: 'AICPA Trust Criteria', desc: 'Continuous evidence gathering, automated monitoring, vendor risk management (TPRM), and audit readiness.' },
+                  { name: 'DPDP Act (India) & GDPR', badge: 'Data Sovereignty & Privacy', desc: 'Data discovery, principal consent management, 6-hour incident breach disclosures, and DPO consulting.' },
+                  { name: 'RBI & SEBI Directives', badge: 'BFSI & Fintech Mandates', desc: 'Board cybersecurity reporting, continuous SOC baseline assessments, air-gapped backup testing.' },
+                  { name: 'NIST CSF 2.0 & SP 800-53', badge: 'Federal Defense Framework', desc: 'Zero Trust architectural maturity scoring, supply chain risk management, and attack playbooks.' },
+                  { name: 'PCI DSS 4.0 & HIPAA', badge: 'Regulated Data Protection', desc: 'Cardholder Data Environment (CDE) segmentation validation, MFA console access, and continuous pen-tests.' }
+                ].map((c, idx) => (
+                  <div key={idx} className="royal-card rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--bg-root)] text-[var(--text-subtle)] font-semibold inline-block mb-3 border border-[var(--border-royal)]">
+                        {c.badge}
+                      </span>
+                      <h3 className="text-lg font-serif font-bold text-[var(--text-main)] mb-2">{c.name}</h3>
+                      <p className="text-xs text-[var(--text-subtle)] leading-relaxed">{c.desc}</p>
+                    </div>
+                    <div className="pt-4 mt-5 border-t border-[var(--border-royal)]">
+                      <button onClick={() => setModalOpen(true)} className="text-xs font-mono font-bold text-[#D4AF37] flex items-center gap-1.5">
+                        <span>Request Audit Checklist</span>
+                        <Icons.ArrowRight />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* CALCULATOR & ROI */}
+          <section id="calculator" className="py-24 border-b border-[var(--border-royal)] bg-[var(--bg-root)]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="max-w-3xl mb-12">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#D4AF37] font-semibold block mb-2">
+                  CAPITAL EFFICIENCY
+                </span>
+                <h2 className="text-3xl font-serif font-bold text-[var(--text-main)]">
+                  Why Hire Full-Time When You Can Lend?
+                </h2>
+                <p className="mt-2 text-sm text-[var(--text-subtle)]">
+                  Avoid 90-day recruitment cycles, recruiting fees, and attrition risk by co-sourcing certified specialist pods:
                 </p>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
-                {/* Calculator Card */}
-                <div className="lg:col-span-6 enterprise-card rounded-2xl p-8 space-y-6">
+                <div className="lg:col-span-6 royal-card rounded-2xl p-8 space-y-6">
                   <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs font-bold text-slate-900 dark:text-white">Required Engineering Pod Size:</span>
-                      <span className="font-mono text-lg font-bold text-safety">{engineersCount} Specialists</span>
+                    <div className="flex items-center justify-between mb-3 text-xs font-mono">
+                      <span className="font-bold text-[var(--text-main)]">Engineering Pod Size:</span>
+                      <span className="text-base font-bold text-[#D4AF37]">{engineersCount} Specialists</span>
                     </div>
                     <input
                       type="range"
@@ -660,50 +564,42 @@
                       max="10"
                       value={engineersCount}
                       onChange={(e) => setEngineersCount(parseInt(e.target.value))}
-                      className="w-full accent-[#FF5A1F] h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
+                      className="w-full accent-[#D4AF37] h-2 bg-slate-800 rounded-lg cursor-pointer"
                     />
-                    <div className="flex justify-between text-[11px] text-slate-500 font-mono mt-1">
-                      <span>1 Specialist</span>
-                      <span>5 Specialists</span>
-                      <span>10 Specialists</span>
-                    </div>
                   </div>
 
-                  <div>
-                    <span className="text-xs font-bold text-slate-900 dark:text-white block mb-2">Seniority Tier:</span>
-                    <div className="grid grid-cols-2 gap-3">
-                      <button
-                        onClick={() => setTier('l2')}
-                        className={`p-3 rounded-lg border text-left text-xs ${tier === 'l2' ? 'border-safety bg-safety/5' : 'border-[var(--border-color)]'}`}
-                      >
-                        <div className="font-bold">L2 Operations Specialist</div>
-                        <div className="text-[11px] text-slate-500">Day-2 policies & monitoring</div>
-                      </button>
-                      <button
-                        onClick={() => setTier('l3')}
-                        className={`p-3 rounded-lg border text-left text-xs ${tier === 'l3' ? 'border-safety bg-safety/5' : 'border-[var(--border-color)]'}`}
-                      >
-                        <div className="font-bold">L3 Lead / Architect</div>
-                        <div className="text-[11px] text-slate-500">Turnkey rollouts & GRC</div>
-                      </button>
-                    </div>
+                  <div className="grid grid-cols-2 gap-3 text-xs">
+                    <button
+                      onClick={() => setTier('l2')}
+                      className={`p-3 rounded-lg border text-left font-mono ${tier === 'l2' ? 'border-[#D4AF37] bg-amber-500/10' : 'border-[var(--border-royal)]'}`}
+                    >
+                      <div className="font-bold">L2 Operations</div>
+                      <div className="text-[10px] text-slate-400">Day-2 policies & monitoring</div>
+                    </button>
+                    <button
+                      onClick={() => setTier('l3')}
+                      className={`p-3 rounded-lg border text-left font-mono ${tier === 'l3' ? 'border-[#D4AF37] bg-amber-500/10' : 'border-[var(--border-royal)]'}`}
+                    >
+                      <div className="font-bold">L3 Architect</div>
+                      <div className="text-[10px] text-slate-400">Turnkey rollouts & GRC</div>
+                    </button>
                   </div>
 
-                  <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-[var(--border-color)] space-y-3 text-xs">
-                    <div className="flex justify-between pb-2 border-b border-[var(--border-color)]">
-                      <span className="text-slate-500">In-House FTE Annual Cost:</span>
-                      <span className="font-mono font-bold">{formatLakhs(fteTotalAnnual)}/yr</span>
+                  <div className="p-5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-royal)] space-y-3 text-xs font-mono">
+                    <div className="flex justify-between pb-2 border-b border-[var(--border-royal)]">
+                      <span className="text-[var(--text-subtle)]">In-House FTE Annual Cost:</span>
+                      <span className="font-bold">{formatLakhs(fteTotalAnnual)}/yr</span>
                     </div>
-                    <div className="flex justify-between pb-2 border-b border-[var(--border-color)]">
-                      <span className="text-slate-500">RYMA Lending Annual Cost:</span>
-                      <span className="font-mono font-bold text-safety">{formatLakhs(rymaTotalAnnual)}/yr</span>
+                    <div className="flex justify-between pb-2 border-b border-[var(--border-royal)]">
+                      <span className="text-[var(--text-subtle)]">RYMA Lending Annual Retainer:</span>
+                      <span className="font-bold text-[#D4AF37]">{formatLakhs(rymaTotalAnnual)}/yr</span>
                     </div>
                     <div className="pt-2 flex items-center justify-between">
                       <div>
-                        <div className="text-[10px] uppercase font-bold text-slate-500">Estimated Annual OpEx Savings</div>
-                        <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">{formatLakhs(annualSavings)}</div>
+                        <div className="text-[10px] uppercase font-bold text-slate-400">Annual OpEx Savings</div>
+                        <div className="text-2xl font-serif font-extrabold text-emerald-400">{formatLakhs(annualSavings)}</div>
                       </div>
-                      <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-mono text-xs font-bold">
+                      <span className="px-3 py-1 rounded-full bg-emerald-950 text-emerald-300 text-xs font-bold border border-emerald-700">
                         Save {savingsPercent}%
                       </span>
                     </div>
@@ -711,250 +607,54 @@
 
                   <button
                     onClick={() => setModalOpen(true)}
-                    className="w-full py-3.5 rounded-lg text-xs font-bold bg-safety text-white hover:bg-safety-hover transition-colors flex items-center justify-center gap-2"
+                    className="w-full py-3.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-[#D4AF37] to-[#B38728] text-slate-950 hover:brightness-110 transition-all flex items-center justify-center gap-2"
                   >
-                    <span>Request Custom Talent Pod Proposal</span>
+                    <span>Request Custom Pod Proposal</span>
                     <Icons.ArrowRight />
                   </button>
                 </div>
 
-                {/* Qualitative Comparison */}
-                <div className="lg:col-span-6 space-y-3 text-xs">
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+                <div className="lg:col-span-6 space-y-3 text-xs font-mono">
+                  <h3 className="text-base font-serif font-bold text-[var(--text-main)] mb-2">
                     In-House FTE vs. RYMA Co-Sourcing
                   </h3>
                   {[
-                    { f: 'Deployment Speed', h: '60–90 days notice periods', l: '24–72 hours pre-vetted specialists' },
-                    { f: 'Turnover & Attrition', h: 'Enterprise absorbs 100% loss of knowledge', l: 'Zero downtime; immediate shadow replacement' },
-                    { f: 'OEM Certifications', h: 'Expensive exams & labs paid by enterprise', l: 'Continuous training maintained by RYMA' },
-                    { f: '24×7 Shift Coverage', h: 'Requires 6–8 FTEs to manage leaves', l: 'Shared/dedicated SLA-backed shifts' }
+                    { f: 'Onboarding Speed', h: '60–90 days notice periods', l: '24–72 hours pre-vetted specialists' },
+                    { f: 'Attrition Risk', h: 'Enterprise loses 100% tribal knowledge', l: 'Zero downtime; immediate shadow replacement' },
+                    { f: 'Certification Costs', h: 'High exam/lab costs paid by enterprise', l: 'Continuous OEM training maintained by RYMA' },
+                    { f: 'Shift Coverage', h: 'Requires 6–8 FTEs to manage leaves', l: 'Shared/dedicated SLA-backed shifts' }
                   ].map((row, rIdx) => (
-                    <div key={rIdx} className="enterprise-card rounded-xl p-4">
-                      <div className="font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-2">{row.f}</div>
-                      <div className="grid grid-cols-2 gap-2">
-                        <div className="p-2 rounded bg-red-50 dark:bg-red-950/30 text-slate-700 dark:text-slate-300"><span className="font-semibold text-red-600 block">In-House:</span>{row.h}</div>
-                        <div className="p-2 rounded bg-emerald-50 dark:bg-emerald-950/30 text-slate-700 dark:text-slate-300"><span className="font-semibold text-emerald-600 block">RYMA Lend:</span>{row.l}</div>
+                    <div key={rIdx} className="royal-card rounded-xl p-4">
+                      <div className="font-bold text-[var(--text-main)] uppercase tracking-wider mb-2">{row.f}</div>
+                      <div className="grid grid-cols-2 gap-2 text-[11px]">
+                        <div className="p-2 rounded bg-red-950/20 text-slate-300 border border-red-900/30"><span className="font-semibold text-red-400 block">In-House:</span>{row.h}</div>
+                        <div className="p-2 rounded bg-emerald-950/20 text-slate-300 border border-emerald-900/30"><span className="font-semibold text-emerald-400 block">RYMA Lend:</span>{row.l}</div>
                       </div>
                     </div>
                   ))}
                 </div>
 
               </div>
-
             </div>
           </section>
 
-          {/* Resource Lending */}
-          <section id="lending" className="py-24 border-b border-[var(--border-color)] bg-[var(--bg-primary)]">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              
-              <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-                <div className="max-w-3xl">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full badge-safety text-xs font-semibold uppercase tracking-wider mb-4">
-                    On-Demand Certified Engineers
-                  </div>
-                  <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                    Pre-Vetted OEM Specialists on Demand
-                  </h2>
-                  <p className="mt-3 text-base text-slate-600 dark:text-slate-300">
-                    Onboard proven cybersecurity and network engineering pods ready to contribute from day one.
-                  </p>
+          {/* FOOTER */}
+          <footer className="bg-[#05070B] text-slate-400 text-xs border-t border-slate-900 py-16 font-mono">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+              <div className="flex items-center justify-center gap-3">
+                <div className="w-8 h-8 rounded bg-slate-900 border border-amber-500/40 flex items-center justify-center text-[#D4AF37]">
+                  <Icons.ShieldRoyal />
                 </div>
-                <button onClick={() => setModalOpen(true)} className="px-5 py-2.5 rounded-lg text-xs font-bold bg-safety text-white hover:bg-safety-hover">
-                  Request Engineer Profiles
-                </button>
+                <span className="text-xl font-royal font-bold text-white tracking-widest">RYMA</span>
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {[
-                  { title: 'Senior SASE & SSE Architect', exp: '7+ Years Exp', stack: 'Netskope, Zscaler, Prisma Access, Cisco Umbrella', certs: ['Netskope NCCSA', 'ZCCA-IA', 'PCNSE'], desc: 'Architects cloud security boundaries, inspects encrypted flows, tunes CASB policies, and handles escalations.' },
-                  { title: 'Principal Firewall & Perimeter Lead', exp: '8+ Years Exp', stack: 'Palo Alto PA/Panorama, Fortinet FortiGate, Check Point', certs: ['PCNSE', 'Fortinet NSE 7', 'CCSE'], desc: 'Manages HA firewalls, complex NAT transformations, IPS/IDS signatures, and zero-downtime upgrades.' },
-                  { title: 'Senior Endpoint Detection & IR Specialist', exp: '6+ Years Exp', stack: 'CrowdStrike Falcon, Trellix ENS, Trend Micro, SentinelOne', certs: ['CrowdStrike CCFA', 'GIAC GCIH'], desc: 'Deploys sensor fleets at scale, isolates active ransomware, writes custom IOA prevention patterns.' },
-                  { title: 'Enterprise Network & SD-WAN Specialist', exp: '8+ Years Exp', stack: 'Cisco Catalyst/Nexus, Arista EOS, Juniper Mist', certs: ['CCNP Enterprise', 'CCIE R&S', 'Arista ACE'], desc: 'Designs spine-leaf fabrics, configures dynamic BGP peering, and eliminates packet loss anomalies.' },
-                  { title: 'Senior SIEM & Detection Engineer', exp: '6+ Years Exp', stack: 'Microsoft Sentinel, Splunk ES, IBM QRadar, XSIAM', certs: ['Microsoft SC-100', 'Splunk Architect'], desc: 'Develops custom KQL/SPL correlation rules, builds automated SOAR playbooks, cuts false-positives.' },
-                  { title: 'Enterprise MDM & Identity Administrator', exp: '5+ Years Exp', stack: 'Scalefusion, 42Gears, ManageEngine, CyberArk, SailPoint', certs: ['Microsoft SC-300', 'CyberArk Defender'], desc: 'Enforces mobile device zero-touch provisioning, kiosk lockdowns, privileged access vaulting, and patching.' }
-                ].map((prof, idx) => (
-                  <div key={idx} className="enterprise-card rounded-xl p-7 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 font-semibold">{prof.exp}</span>
-                        <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">Available Now</span>
-                      </div>
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">{prof.title}</h3>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">{prof.desc}</p>
-                      <div className="mb-4">
-                        <div className="text-[10px] font-mono uppercase text-slate-500 font-bold mb-1.5">Certifications:</div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {prof.certs.map((c, cIdx) => (
-                            <span key={cIdx} className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-[var(--border-color)]">{c}</span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="text-xs pt-3 border-t border-[var(--border-color)]">
-                        <span className="text-slate-500 text-[11px] block font-mono">Stack:</span>
-                        <span className="font-semibold">{prof.stack}</span>
-                      </div>
-                    </div>
-                    <div className="pt-4 mt-5 border-t border-[var(--border-color)]">
-                      <button onClick={() => setModalOpen(true)} className="text-xs font-bold text-safety flex items-center gap-1">
-                        <span>Interview Specialist</span><Icons.ArrowRight />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-            </div>
-          </section>
-
-          {/* Footer */}
-          <footer className="bg-slate-950 text-slate-400 text-xs border-t border-slate-800 py-16">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-                <div className="space-y-4 md:col-span-1">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded bg-slate-900 border border-slate-700 flex items-center justify-center text-safety">
-                      <Icons.Shield />
-                    </div>
-                    <span className="text-lg font-bold text-white tracking-tight">RYMA</span>
-                  </div>
-                  <p className="text-slate-400 leading-relaxed text-xs">
-                    Pure-play cybersecurity infrastructure engineering, turnkey OEM implementation, 
-                    regulatory compliance advisory, and 24×7 NOC/SOC managed operations.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-3">Technologies</h4>
-                  <ul className="space-y-2">
-                    <li>SASE & Zero Trust (Netskope, Zscaler, Prisma)</li>
-                    <li>Firewalls (Palo Alto, Fortinet, Check Point)</li>
-                    <li>Endpoint (CrowdStrike, Trellix, Trend Micro)</li>
-                    <li>Networking (Cisco, Arista, Juniper)</li>
-                    <li>SIEM & SOC (Sentinel, Splunk, QRadar)</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-3">Delivery Models</h4>
-                  <ul className="space-y-2">
-                    <li>Turnkey Implementation & Cutover</li>
-                    <li>Day-to-Day Operations & Tuning</li>
-                    <li>24×7 Managed SOC (Level 1 to 3)</li>
-                    <li>Engineer Lending & Co-Sourcing</li>
-                    <li>P1 Incident War-Rooms</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-white font-bold text-xs uppercase tracking-wider mb-3">Compliance & GRC</h4>
-                  <ul className="space-y-2">
-                    <li>ISO 27001:2022 Certification</li>
-                    <li>SOC 2 Type I / Type II Audits</li>
-                    <li>DPDP Act (India) & GDPR (EU)</li>
-                    <li>RBI & SEBI Cyber Directives</li>
-                    <li>PCI DSS 4.0 & HIPAA Assessments</li>
-                  </ul>
-                </div>
-              </div>
-              <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
-                <div>&copy; {new Date().getFullYear()} RYMA Cyber Defense Technologies. All rights reserved.</div>
-                <div className="flex items-center gap-4">
-                  <a href="#" className="hover:text-slate-400">Privacy Policy</a>
-                  <a href="#" className="hover:text-slate-400">Security Disclosures</a>
-                  <a href="#" className="hover:text-slate-400">Terms of Service</a>
-                </div>
+              <p className="max-w-md mx-auto text-slate-500 text-xs">
+                Sovereign Cyber Infrastructure Engineering • Regulatory Compliance • 24×7 Managed SOC
+              </p>
+              <div className="pt-4 text-slate-600 text-[11px]">
+                &copy; {new Date().getFullYear()} RYMA Cyber Defense Technologies. All rights reserved.
               </div>
             </div>
           </footer>
-
-          {/* Contact Modal */}
-          {modalOpen && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in">
-              <div className="relative w-full max-w-xl enterprise-card rounded-2xl p-6 sm:p-8 shadow-2xl overflow-y-auto max-h-[90vh]">
-                <button
-                  onClick={() => { setModalOpen(false); setSubmitted(false); }}
-                  className="absolute top-5 right-5 p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white"
-                >
-                  <Icons.X />
-                </button>
-
-                {submitted ? (
-                  <div className="py-10 text-center space-y-3">
-                    <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-                      <Icons.Check />
-                    </div>
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">Request Received</h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-300">
-                      Our Lead Architect will review your requirements and respond within 2 business hours.
-                    </p>
-                    <button
-                      onClick={() => { setModalOpen(false); setSubmitted(false); }}
-                      className="px-5 py-2 mt-4 rounded-lg text-xs font-bold bg-safety text-white"
-                    >
-                      Close Window
-                    </button>
-                  </div>
-                ) : (
-                  <div>
-                    <div className="mb-5">
-                      <span className="badge-safety text-[10px] font-bold px-2 py-0.5 rounded uppercase">Architect Consultation</span>
-                      <h3 className="text-xl font-bold text-slate-900 dark:text-white mt-2">Engage RYMA Enterprise Services</h3>
-                      <p className="text-xs text-slate-500 mt-1">Direct consultation for OEM implementation, co-sourcing, or SOC operations.</p>
-                    </div>
-
-                    <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} className="space-y-3 text-xs">
-                      <div className="grid grid-cols-2 gap-3">
-                        <div>
-                          <label className="block font-semibold mb-1">Full Name *</label>
-                          <input required placeholder="Vikram Sharma" className="w-full p-2.5 rounded border border-[var(--border-color)] bg-[var(--bg-primary)]" />
-                        </div>
-                        <div>
-                          <label className="block font-semibold mb-1">Corporate Email *</label>
-                          <input required type="email" placeholder="vikram@company.com" className="w-full p-2.5 rounded border border-[var(--border-color)] bg-[var(--bg-primary)]" />
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-3">
-                        <div>
-                          <label className="block font-semibold mb-1">Company / Organization *</label>
-                          <input required placeholder="Acme Financial" className="w-full p-2.5 rounded border border-[var(--border-color)] bg-[var(--bg-primary)]" />
-                        </div>
-                        <div>
-                          <label className="block font-semibold mb-1">Engagement Model</label>
-                          <select className="w-full p-2.5 rounded border border-[var(--border-color)] bg-[var(--bg-primary)]">
-                            <option>Resource Lending (Co-Sourcing)</option>
-                            <option>Turnkey OEM Implementation</option>
-                            <option>24×7 Managed SOC (L1–L3)</option>
-                            <option>Compliance & Audit (ISO / SOC2 / DPDP)</option>
-                            <option>Emergency P1 Outage War-Room</option>
-                          </select>
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block font-semibold mb-1">Primary Technology / OEM Focus</label>
-                        <select className="w-full p-2.5 rounded border border-[var(--border-color)] bg-[var(--bg-primary)]">
-                          <option>SASE (Netskope / Zscaler / Prisma Access)</option>
-                          <option>Firewalls (Palo Alto / Fortinet / Check Point)</option>
-                          <option>Endpoint & XDR (CrowdStrike / Trellix / SentinelOne)</option>
-                          <option>Networking (Cisco / Arista / Juniper)</option>
-                          <option>SIEM & SOC (Sentinel / Splunk / QRadar)</option>
-                          <option>IAM & MDM (CyberArk / Scalefusion / 42Gears)</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block font-semibold mb-1">Scope or Requirements Brief</label>
-                        <textarea rows={3} placeholder="Describe team size, timelines, or tools involved..." className="w-full p-2.5 rounded border border-[var(--border-color)] bg-[var(--bg-primary)]"></textarea>
-                      </div>
-
-                      <button type="submit" className="w-full py-3 rounded-lg font-bold bg-safety text-white hover:bg-safety-hover transition-colors">
-                        Submit Engagement Request
-                      </button>
-                    </form>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
 
         </div>
       );
